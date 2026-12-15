@@ -654,7 +654,7 @@ impl WinitWindowAdapter {
     /// content measured to fit it exactly (e.g. a wrapping FlexboxLayout whose
     /// preferred width is precisely its one-line width) would get cut off.
     fn preferred_size(&self) -> Option<winit::dpi::LogicalSize<Coord>> {
-        let runtime_window = WindowInner::from_pub(self.window());
+        let runtime_window = WindowInner::from_public_window(self.window());
         let component_rc = runtime_window.try_component()?;
         let component = ItemTreeRc::borrow_pin(&component_rc);
         let scale_factor = runtime_window.scale_factor() as f64;
@@ -699,7 +699,7 @@ impl WinitWindowAdapter {
 
         #[cfg(all(unix, not(target_vendor = "apple")))]
         {
-            if let Some(xdg_app_id) = WindowInner::from_pub(self.window()).xdg_app_id() {
+            if let Some(xdg_app_id) = WindowInner::from_public_window(self.window()).xdg_app_id() {
                 #[cfg(feature = "wayland")]
                 {
                     use winit::platform::wayland::WindowAttributesExtWayland;
@@ -713,7 +713,7 @@ impl WinitWindowAdapter {
             }
         }
 
-        if let Some(window_item) = WindowInner::from_pub(self.window()).window_item()
+        if let Some(window_item) = WindowInner::from_public_window(self.window()).window_item()
             && let Some(icon) = icon_to_winit(
                 window_item.as_pin_ref().icon(),
                 i_slint_core::lengths::LogicalSize::new(64., 64.)
@@ -754,7 +754,7 @@ impl WinitWindowAdapter {
         }
 
         #[cfg(target_os = "macos")]
-        if let Some(window_item) = WindowInner::from_pub(self.window()).window_item() {
+        if let Some(window_item) = WindowInner::from_public_window(self.window()).window_item() {
             let transparent = Self::wants_transparent(window_item.as_pin_ref());
             window_attributes = window_attributes.with_transparent(transparent);
             self.transparent.set(transparent);
@@ -786,7 +786,7 @@ impl WinitWindowAdapter {
         // new window, and the OS-specific query yields the accent color.
         core::cfg_select! {
             xdg_desktop_settings => {
-                let scheme = WindowInner::from_pub(self.window()).context().color_scheme(None);
+                let scheme = WindowInner::from_public_window(self.window()).context().color_scheme(None);
                 winit_window.set_theme(match scheme {
                     ColorScheme::Dark => Some(winit::window::Theme::Dark),
                     ColorScheme::Light => Some(winit::window::Theme::Light),
@@ -1167,12 +1167,12 @@ impl WinitWindowAdapter {
             let physical_size = physical_size_to_slint(&size);
             self.size.set(physical_size);
             self.pending_requested_size.set(None);
-            let scale_factor = WindowInner::from_pub(self.window()).scale_factor();
+            let scale_factor = WindowInner::from_public_window(self.window()).scale_factor();
 
             let size = physical_size.to_logical(scale_factor);
             self.window().dispatch_event_with_result(WindowEvent::Resized { size })?;
 
-            WindowInner::from_pub(self.window())
+            WindowInner::from_public_window(self.window())
                 .set_window_item_safe_area(self.safe_area_inset().to_logical(scale_factor));
 
             // Workaround fox winit not sync'ing CSS size of the canvas (the size shown on the browser)
@@ -1193,7 +1193,7 @@ impl WinitWindowAdapter {
     }
 
     pub fn set_accent_color(&self, color: Color) {
-        WindowInner::from_pub(self.window()).context().set_accent_color(color);
+        WindowInner::from_public_window(self.window()).context().set_accent_color(color);
     }
 
     fn query_system_accent_color() -> Color {
@@ -1257,7 +1257,7 @@ impl WinitWindowAdapter {
     }
 
     pub fn set_color_scheme(&self, scheme: ColorScheme) {
-        WindowInner::from_pub(self.window()).context().set_color_scheme(scheme);
+        WindowInner::from_public_window(self.window()).context().set_color_scheme(scheme);
 
         // Update the menubar theme
         #[cfg(all(target_os = "windows", muda))]
@@ -1286,7 +1286,9 @@ impl WinitWindowAdapter {
 
     #[cfg(target_os = "ios")]
     pub fn set_platform_default_font_size(&self, size: i_slint_core::lengths::LogicalLength) {
-        WindowInner::from_pub(self.window()).context().set_platform_default_font_size(Some(size));
+        WindowInner::from_public_window(self.window())
+            .context()
+            .set_platform_default_font_size(Some(size));
     }
 
     /// Windows invalidates what a window shows when its scale factor changes, which the buffer
@@ -1423,7 +1425,7 @@ impl WinitWindowAdapter {
     pub fn activation_changed(&self, is_active: bool) -> Result<(), PlatformError> {
         let have_focus = is_active || self.input_method_focused();
         let slint_window = self.window();
-        let runtime_window = WindowInner::from_pub(slint_window);
+        let runtime_window = WindowInner::from_public_window(slint_window);
         // We don't render popups as separate windows yet, so treat
         // focus to be the same as being active.
         if have_focus != runtime_window.active() {
@@ -1489,7 +1491,7 @@ impl WinitWindowAdapter {
             .borrow_mut()
             .process_event(winit_window, event);
 
-        let runtime_window = WindowInner::from_pub(self.window());
+        let runtime_window = WindowInner::from_public_window(self.window());
         self.maybe_set_custom_cursor(event_loop, winit_window);
         if !matches!(
             event,
@@ -1543,7 +1545,7 @@ impl WinitWindowAdapter {
                 self.activation_changed(have_focus)?;
                 #[cfg(target_os = "windows")]
                 if have_focus {
-                    WindowInner::from_pub(self.window())
+                    WindowInner::from_public_window(self.window())
                         .context()
                         .set_motion_preference(crate::windows_settings::motion_preference());
                 }
@@ -1667,7 +1669,7 @@ impl WinitWindowAdapter {
                 } else {
                     (state.control_key(), state.super_key())
                 };
-                WindowInner::from_pub(self.window()).release_modifiers_not_held(held);
+                WindowInner::from_public_window(self.window()).release_modifiers_not_held(held);
             }
             WinitWindowEvent::Ime(winit::event::Ime::Preedit(string, preedit_selection)) => {
                 let event = InternalKeyEvent {
@@ -1884,7 +1886,7 @@ impl WinitWindowAdapter {
                 return Ok(());
             };
 
-            let runtime_window = WindowInner::from_pub(self.window());
+            let runtime_window = WindowInner::from_public_window(self.window());
 
             let scale_factor = runtime_window.scale_factor() as f64;
 
@@ -2135,7 +2137,7 @@ impl WindowAdapter for WinitWindowAdapter {
 
     #[allow(clippy::unnecessary_cast)] // Coord is used!
     fn update_window_properties(&self, properties: corelib::window::WindowProperties<'_>) {
-        let Some(window_item) = WindowInner::from_pub(&self.window).window_item() else {
+        let Some(window_item) = WindowInner::from_public_window(&self.window).window_item() else {
             return;
         };
         let window_item = window_item.as_pin_ref();

@@ -482,7 +482,7 @@ fn input_event(...) -> InputEventResult {
 
 ```rust
 // Get current focus item
-let focus = WindowInner::from_pub(&window).focus_item.borrow().clone();
+let focus = WindowInner::from_public_window(&window).focus_item.borrow().clone();
 if let Some(item) = focus.upgrade() {
     println!("Focused: {:?}", item.index());
 }

@@ -1100,7 +1100,7 @@ impl ItemRenderer for SkiaItemRenderer<'_> {
     }
 
     fn window(&self) -> &i_slint_core::window::WindowInner {
-        i_slint_core::window::WindowInner::from_pub(self.window)
+        i_slint_core::window::WindowInner::from_public_window(self.window)
     }
 
     fn as_any(&mut self) -> Option<&mut dyn core::any::Any> {
@@ -1196,7 +1196,7 @@ impl<'a> LayerRenderer<'a> for SkiaItemRenderer<'a> {
             &mut sub_renderer,
             item_rc.item_tree(),
             item_rc.index() as isize,
-            &WindowInner::from_pub(self.window).window_adapter(),
+            &WindowInner::from_public_window(self.window).window_adapter(),
         );
 
         surface.image_snapshot()

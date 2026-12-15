@@ -495,7 +495,7 @@ impl Item for NativeTab {
         if matches!(event, MouseEvent::Released { button: PointerEventButton::Left, .. } if !click_on_press)
             || matches!(event, MouseEvent::Pressed { button: PointerEventButton::Left, .. } if click_on_press)
         {
-            WindowInner::from_pub(window_adapter.window()).set_focus_item(
+            WindowInner::from_public_window(window_adapter.window()).set_focus_item(
                 self_rc,
                 true,
                 FocusReason::PointerClick,

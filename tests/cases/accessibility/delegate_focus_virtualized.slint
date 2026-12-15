@@ -47,7 +47,7 @@ let instance = TestCase::new().unwrap();
 instance.show().unwrap();
 slint_testing::send_mouse_click(&instance, 1., 1.);
 
-let root = ItemRc::new_root(WindowInner::from_pub(instance.window()).component());
+let root = ItemRc::new_root(WindowInner::from_public_window(instance.window()).component());
 let list = accessible_descendents(&root)
     .find(|item| {
         item.accessible_string_property(AccessibleStringProperty::Label)

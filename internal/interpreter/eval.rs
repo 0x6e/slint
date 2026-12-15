@@ -2298,8 +2298,8 @@ fn call_builtin_function(
             let factor = root_instance(ctx)
                 .and_then(|inst| inst.window_adapter_or_default())
                 .map(|adapter| {
-                    i_slint_core::window::WindowInner::from_pub(adapter.window()).scale_factor()
-                        as f64
+                    i_slint_core::window::WindowInner::from_public_window(adapter.window())
+                        .scale_factor() as f64
                 })
                 .unwrap_or(1.0);
             Value::Number(factor)
@@ -2337,7 +2337,7 @@ fn call_builtin_function(
                 .and_then(|w| w.upgrade())
                 .and_then(|inst| inst.window_adapter_or_default())
                 .map(|adapter| {
-                    i_slint_core::window::WindowInner::from_pub(adapter.window())
+                    i_slint_core::window::WindowInner::from_public_window(adapter.window())
                         .text_input_focused()
                 })
                 .unwrap_or(false);
@@ -2356,7 +2356,7 @@ fn call_builtin_function(
                 .and_then(|w| w.upgrade())
                 .and_then(|inst| inst.window_adapter_or_default())
             {
-                i_slint_core::window::WindowInner::from_pub(adapter.window())
+                i_slint_core::window::WindowInner::from_public_window(adapter.window())
                     .set_text_input_focused(value);
             }
             Value::Void
@@ -2550,11 +2550,8 @@ fn call_builtin_function(
             {
                 let dyn_rc = VRc::into_dyn(inst);
                 let item_rc = i_slint_core::items::ItemRc::new(dyn_rc, flat_idx as u32);
-                i_slint_core::window::WindowInner::from_pub(adapter.window()).set_focus_item(
-                    &item_rc,
-                    true,
-                    i_slint_core::input::FocusReason::Programmatic,
-                );
+                i_slint_core::window::WindowInner::from_public_window(adapter.window())
+                    .set_focus_item(&item_rc, true, i_slint_core::input::FocusReason::Programmatic);
             }
             Value::Void
         })(),
@@ -2565,11 +2562,12 @@ fn call_builtin_function(
             {
                 let dyn_rc = VRc::into_dyn(inst);
                 let item_rc = i_slint_core::items::ItemRc::new(dyn_rc, flat_idx as u32);
-                i_slint_core::window::WindowInner::from_pub(adapter.window()).set_focus_item(
-                    &item_rc,
-                    false,
-                    i_slint_core::input::FocusReason::Programmatic,
-                );
+                i_slint_core::window::WindowInner::from_public_window(adapter.window())
+                    .set_focus_item(
+                        &item_rc,
+                        false,
+                        i_slint_core::input::FocusReason::Programmatic,
+                    );
             }
             Value::Void
         })(),

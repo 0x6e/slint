@@ -58,7 +58,7 @@ fn click(window: &slint::Window, x: f32, y: f32) {
 
 /// The window of the native popup shown from `window`, if any.
 fn popup_window(window: &slint::Window) -> Option<Rc<dyn WindowAdapter>> {
-    let inner = WindowInner::from_pub(window);
+    let inner = WindowInner::from_public_window(window);
     let popups = inner.active_popups();
     assert!(popups.len() <= 1, "at most one popup per window");
     popups.first().map(|p| match &p.location {
@@ -69,7 +69,7 @@ fn popup_window(window: &slint::Window) -> Option<Rc<dyn WindowAdapter>> {
 
 /// The number of open popups shown from `window` and from its native popups.
 fn open_popups(window: &slint::Window) -> usize {
-    let nested: Vec<_> = WindowInner::from_pub(window)
+    let nested: Vec<_> = WindowInner::from_public_window(window)
         .active_popups()
         .iter()
         .filter_map(|p| match &p.location {
@@ -77,12 +77,12 @@ fn open_popups(window: &slint::Window) -> usize {
             PopupWindowLocation::ChildWindow(_) => None,
         })
         .collect();
-    WindowInner::from_pub(window).active_popups().len()
+    WindowInner::from_public_window(window).active_popups().len()
         + nested.iter().map(|a| open_popups(a.window())).sum::<usize>()
 }
 
 fn children(adapter: &Rc<dyn WindowAdapter>) -> Vec<Rc<dyn WindowAdapter>> {
-    WindowInner::from_pub(adapter.window()).children()
+    WindowInner::from_public_window(adapter.window()).children()
 }
 
 #[satchel::test]
@@ -93,10 +93,10 @@ fn nested_popups_close() {
 
     app.invoke_show_outer();
     let native = matches!(
-        WindowInner::from_pub(main).active_popups().first().map(|p| &p.location),
+        WindowInner::from_public_window(main).active_popups().first().map(|p| &p.location),
         Some(PopupWindowLocation::TopLevel(_))
     );
-    WindowInner::from_pub(main).close_all_popups();
+    WindowInner::from_public_window(main).close_all_popups();
 
     // Clicks at a position in the outer or inner popup. Popups inside the main window share its
     // coordinates, with the outer popup at (0, 0).
@@ -125,13 +125,13 @@ fn nested_popups_close() {
     assert_eq!(open_popups(main), 1, "the inner popup closes");
     click_outer(10., 10.);
     assert_eq!(open_popups(main), 1, "a click in the outer popup keeps it open");
-    WindowInner::from_pub(main).close_all_popups();
+    WindowInner::from_public_window(main).close_all_popups();
 
     // A click in the inner popup keeps both open.
     open_nested();
     click_inner(10., 10.);
     assert_eq!(open_popups(main), 2, "both popups stay open");
-    WindowInner::from_pub(main).close_all_popups();
+    WindowInner::from_public_window(main).close_all_popups();
 
     if native {
         native_popup_windows(&app);
@@ -142,7 +142,7 @@ fn nested_popups_close() {
 
 /// Each native popup is a child window of the window it's shown from, and closing it destroys it.
 fn native_popup_windows(app: &App) {
-    let main = WindowInner::from_pub(app.window()).window_adapter();
+    let main = WindowInner::from_public_window(app.window()).window_adapter();
     app.invoke_show_outer();
     let outer = popup_window(app.window()).unwrap();
     click(outer.window(), 25., 175.);

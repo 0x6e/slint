@@ -569,7 +569,7 @@ impl SoftwareRenderer {
         else {
             return Default::default();
         };
-        let window_inner = WindowInner::from_pub(window.window());
+        let window_inner = WindowInner::from_public_window(window.window());
         let factor = ScaleFactor::new(window_inner.scale_factor());
         let rotation = self.rotation.get();
         let (size, background) = if let Some(window_item) =

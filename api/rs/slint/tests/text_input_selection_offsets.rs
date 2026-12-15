@@ -28,7 +28,7 @@ fn set_selection_offsets_shows_the_cursor() {
     let instance = TestCase::new().unwrap();
     assert!(instance.get_input_focused());
     let cursor_visible = || {
-        let window = i_slint_core::window::WindowInner::from_pub(instance.window());
+        let window = i_slint_core::window::WindowInner::from_public_window(instance.window());
         let focus_item = window.focus_item.borrow().upgrade().unwrap();
         focus_item
             .downcast::<i_slint_core::items::TextInput>()

@@ -524,7 +524,7 @@ mod tests {
         });
         let state = Rc::new(IntrospectionState::new());
         state.add_window(
-            &i_slint_core::window::WindowInner::from_pub(app.window()).window_adapter(),
+            &i_slint_core::window::WindowInner::from_public_window(app.window()).window_adapter(),
         );
         let root = Some(introspection::index_to_handle(
             state.root_element_handle(state.window_handles()[0]).unwrap(),

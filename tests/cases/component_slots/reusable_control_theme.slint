@@ -128,7 +128,7 @@ instance.set_dark(false);
 let combo = slint_testing::ElementHandle::find_by_accessible_label(&instance, "Notebook").next().unwrap();
 combo.invoke_accessible_expand_action();
 let popup = {
-    let window = WindowInner::from_pub(instance.window());
+    let window = WindowInner::from_public_window(instance.window());
     assert_eq!(window.active_popups().len(), 1);
     let popup = window.active_popups()[0].component.clone();
     popup

@@ -471,7 +471,8 @@ impl JsComponentInstance {
     pub fn send_mouse_click(&self, _x: f64, _y: f64) {
         #[cfg(feature = "testing")]
         {
-            let window_adapter = WindowInner::from_pub(self.inner().window()).window_adapter();
+            let window_adapter =
+                WindowInner::from_public_window(self.inner().window()).window_adapter();
             i_slint_backend_testing::testing_backend::send_mouse_click(
                 _x as f32,
                 _y as f32,
@@ -484,7 +485,8 @@ impl JsComponentInstance {
     pub fn send_keyboard_string_sequence(&self, _sequence: String) {
         #[cfg(feature = "testing")]
         {
-            let window_adapter = WindowInner::from_pub(self.inner().window()).window_adapter();
+            let window_adapter =
+                WindowInner::from_public_window(self.inner().window()).window_adapter();
             i_slint_backend_testing::testing_backend::send_keyboard_string_sequence(
                 &_sequence.into(),
                 &window_adapter,
@@ -526,7 +528,7 @@ impl JsComponentInstance {
             ));
         }
         Ok(JsWindow {
-            inner: WindowInner::from_pub(instance.window()).window_adapter(),
+            inner: WindowInner::from_public_window(instance.window()).window_adapter(),
             owner: self.anchor_owner(env, &this)?,
         })
     }

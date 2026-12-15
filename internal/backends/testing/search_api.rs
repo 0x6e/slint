@@ -112,7 +112,7 @@ pub trait ElementRoot: Sealed {
 
 impl<T: ComponentHandle> ElementRoot for T {
     fn item_tree(&self) -> ItemTreeRc {
-        WindowInner::from_pub(self.window()).component()
+        WindowInner::from_public_window(self.window()).component()
     }
 }
 
@@ -482,7 +482,7 @@ impl ElementHandle {
     pub(crate) fn track_existence(&self) {
         let Some(mut holder) = self.item.upgrade().and_then(|item| {
             if let Some(window_adapter) = item.window_adapter() {
-                WindowInner::from_pub(window_adapter.window()).popups_generation();
+                WindowInner::from_public_window(window_adapter.window()).popups_generation();
             }
             ItemRc::new_root(item.item_tree().clone())
                 .parent_item(ParentItemTraversalMode::FindAllParents)
@@ -1266,7 +1266,7 @@ impl ElementHandle {
             .upgrade()
             .and_then(|item| item.window_adapter())
             .map(|window_adapter| {
-                let window = WindowInner::from_pub(window_adapter.window());
+                let window = WindowInner::from_public_window(window_adapter.window());
                 window.popups_generation();
                 window
                     .active_popups()

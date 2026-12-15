@@ -37,7 +37,7 @@ fn ensure_all_tracked_trees_instantiated() {
         list.iter().filter_map(|w| w.upgrade()).collect()
     });
     for tw in live {
-        WindowInner::from_pub(&tw.window).ensure_tree_instantiated();
+        WindowInner::from_public_window(&tw.window).ensure_tree_instantiated();
     }
 }
 
@@ -412,7 +412,7 @@ impl TestingWindow {
         position: LogicalPosition,
     ) -> DragAction {
         let action = self.deliver_native_drag(target, position, true);
-        WindowInner::from_pub(&self.window).report_drag_finished(action);
+        WindowInner::from_public_window(&self.window).report_drag_finished(action);
         action
     }
 
@@ -434,7 +434,9 @@ impl TestingWindow {
         } else {
             BackendDragEvent::Move { event, allowed }
         };
-        WindowInner::from_pub(target).process_drag_event(event).unwrap_or(DragAction::None)
+        WindowInner::from_public_window(target)
+            .process_drag_event(event)
+            .unwrap_or(DragAction::None)
     }
 }
 
@@ -735,7 +737,7 @@ impl RendererSealed for TestingWindow {
     }
 
     fn window_adapter(&self) -> Option<Rc<dyn WindowAdapter>> {
-        Some(WindowInner::from_pub(&self.window).window_adapter())
+        Some(WindowInner::from_public_window(&self.window).window_adapter())
     }
 
     fn supports_transformations(&self) -> bool {

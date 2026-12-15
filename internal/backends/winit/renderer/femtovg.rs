@@ -291,7 +291,9 @@ impl WinitCompatibleRenderer for WGPUFemtoVGRenderer {
                 PlatformError::from("Cannot initialize wgpu: window adapter is destroyed")
             })?;
             use i_slint_core::platform::WindowAdapter;
-            i_slint_core::window::WindowInner::from_pub(window_adapter.window()).context().clone()
+            i_slint_core::window::WindowInner::from_public_window(window_adapter.window())
+                .context()
+                .clone()
         };
 
         i_slint_core::graphics::wgpu_30::init_instance_adapter_device_queue_surface_then(

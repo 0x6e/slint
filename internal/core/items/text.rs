@@ -358,7 +358,7 @@ impl Item for StyledTextItem {
         let renderer = window_adapter.renderer();
         #[cfg(feature = "shared-parley")]
         let scale_factor = crate::lengths::ScaleFactor::new(
-            WindowInner::from_pub(window_adapter.window()).scale_factor(),
+            WindowInner::from_public_window(window_adapter.window()).scale_factor(),
         );
         #[cfg(feature = "shared-parley")]
         let find_link = |position: &LogicalPoint| {
@@ -616,7 +616,7 @@ impl StyledTextItem {
         };
         let styled = self.text();
         let text = crate::styled_text::get_raw_text(&styled);
-        WindowInner::from_pub(window_adapter.window())
+        WindowInner::from_public_window(window_adapter.window())
             .context()
             .platform()
             .set_clipboard_text(&text[range], clipboard);
@@ -671,7 +671,7 @@ impl StyledTextItem {
                 *cursor = selectable_text_cursor(find_link(position).is_some());
                 // As in a `TextInput`, the press takes the focus, which clears the selection
                 // of the item that had it. A no-op when this item has it already.
-                WindowInner::from_pub(window_adapter.window()).set_focus_item(
+                WindowInner::from_public_window(window_adapter.window()).set_focus_item(
                     self_rc,
                     true,
                     FocusReason::PointerClick,
@@ -1178,7 +1178,8 @@ impl Item for TextInput {
 
     fn deinit(self: Pin<&Self>, window_adapter: &Rc<dyn WindowAdapter>) {
         if self.has_focus() {
-            let window_inner = crate::window::WindowInner::from_pub(window_adapter.window());
+            let window_inner =
+                crate::window::WindowInner::from_public_window(window_adapter.window());
             window_inner.set_text_input_focused(false);
         }
     }
@@ -1608,7 +1609,7 @@ impl Item for TextInput {
                 }
                 self.has_focus.set(true);
                 self.show_cursor(window_adapter);
-                let window_inner = WindowInner::from_pub(window_adapter.window());
+                let window_inner = WindowInner::from_public_window(window_adapter.window());
                 window_inner.set_text_input_focused(true);
                 // Keep the IME cursor rectangle in sync when the TextInput moves, e.g. in a Flickable
                 window_inner.track_focus_item_position(self_rc, |item, window_adapter| {
@@ -1641,7 +1642,8 @@ impl Item for TextInput {
                         .anchor_position_byte_offset
                         .set(self.as_ref().cursor_position_byte_offset());
                 }
-                WindowInner::from_pub(window_adapter.window()).set_text_input_focused(false);
+                WindowInner::from_public_window(window_adapter.window())
+                    .set_text_input_focused(false);
                 // commit the preedit text on android
                 #[cfg(target_os = "android")]
                 if let Some(access) = self.user_edit_access() {
@@ -1941,7 +1943,7 @@ fn cursor_uses_selection_color() -> bool {
 
 impl TextInput {
     fn show_cursor(&self, window_adapter: &Rc<dyn WindowAdapter>) {
-        WindowInner::from_pub(window_adapter.window())
+        WindowInner::from_public_window(window_adapter.window())
             .set_cursor_blink_binding(&self.cursor_visible);
     }
 
@@ -2293,7 +2295,9 @@ impl TextInput {
         self_rc: &ItemRc,
     ) -> InputMethodProperties {
         let text = self.text();
-        WindowInner::from_pub(window_adapter.window()).last_ime_text.replace(text.clone());
+        WindowInner::from_public_window(window_adapter.window())
+            .last_ime_text
+            .replace(text.clone());
         let cursor_position = self.cursor_position(&text);
         let anchor_position = self.anchor_position(&text);
         let cursor_relative = self.cursor_rect(window_adapter, self_rc);
@@ -2531,7 +2535,7 @@ impl TextInput {
         }
         let text = self.text();
 
-        WindowInner::from_pub(window_adapter.window())
+        WindowInner::from_public_window(window_adapter.window())
             .context()
             .platform()
             .set_clipboard_text(&text[anchor..cursor], clipboard);
@@ -2553,7 +2557,7 @@ impl TextInput {
         self_rc: &ItemRc,
         clipboard: Clipboard,
     ) {
-        if let Some(text) = WindowInner::from_pub(window_adapter.window())
+        if let Some(text) = WindowInner::from_public_window(window_adapter.window())
             .context()
             .platform()
             .clipboard_text(clipboard)
@@ -2690,7 +2694,7 @@ impl TextInput {
         self_rc: &ItemRc,
     ) {
         if !self.has_focus() {
-            WindowInner::from_pub(window_adapter.window()).set_focus_item(
+            WindowInner::from_public_window(window_adapter.window()).set_focus_item(
                 self_rc,
                 true,
                 FocusReason::PointerClick,

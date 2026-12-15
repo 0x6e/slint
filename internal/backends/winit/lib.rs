@@ -1260,7 +1260,7 @@ pub trait WinitWindowAccessor: private::WinitWindowAccessorSealed {
 
 impl WinitWindowAccessor for i_slint_core::api::Window {
     fn has_winit_window(&self) -> bool {
-        i_slint_core::window::WindowInner::from_pub(self)
+        i_slint_core::window::WindowInner::from_public_window(self)
             .window_adapter()
             .internal(i_slint_core::InternalToken)
             .and_then(|wa| (wa as &dyn core::any::Any).downcast_ref::<WinitWindowAdapter>())
@@ -1271,7 +1271,7 @@ impl WinitWindowAccessor for i_slint_core::api::Window {
         &self,
         callback: impl FnOnce(&winit::window::Window) -> T,
     ) -> Option<T> {
-        i_slint_core::window::WindowInner::from_pub(self)
+        i_slint_core::window::WindowInner::from_public_window(self)
             .window_adapter()
             .internal(i_slint_core::InternalToken)
             .and_then(|wa| (wa as &dyn core::any::Any).downcast_ref::<WinitWindowAdapter>())
@@ -1282,7 +1282,7 @@ impl WinitWindowAccessor for i_slint_core::api::Window {
         &self,
     ) -> impl std::future::Future<Output = Result<Arc<winit::window::Window>, PlatformError>> {
         Box::pin(async move {
-            let adapter_weak = i_slint_core::window::WindowInner::from_pub(self)
+            let adapter_weak = i_slint_core::window::WindowInner::from_public_window(self)
                 .window_adapter()
                 .internal(i_slint_core::InternalToken)
                 .and_then(|wa| (wa as &dyn core::any::Any).downcast_ref::<WinitWindowAdapter>())
@@ -1301,7 +1301,7 @@ impl WinitWindowAccessor for i_slint_core::api::Window {
         mut callback: impl FnMut(&i_slint_core::api::Window, &winit::event::WindowEvent) -> EventResult
         + 'static,
     ) {
-        if let Some(adapter) = i_slint_core::window::WindowInner::from_pub(self)
+        if let Some(adapter) = i_slint_core::window::WindowInner::from_public_window(self)
             .window_adapter()
             .internal(i_slint_core::InternalToken)
             .and_then(|wa| (wa as &dyn core::any::Any).downcast_ref::<WinitWindowAdapter>())
@@ -1317,7 +1317,7 @@ impl WinitWindowAccessor for i_slint_core::api::Window {
         event_loop: &ActiveEventLoop,
         event: &WindowEvent,
     ) -> Result<(), PlatformError> {
-        let adapter = i_slint_core::window::WindowInner::from_pub(self).window_adapter();
+        let adapter = i_slint_core::window::WindowInner::from_public_window(self).window_adapter();
         let adapter = adapter
             .internal(i_slint_core::InternalToken)
             .and_then(|wa| (wa as &dyn core::any::Any).downcast_ref::<WinitWindowAdapter>());

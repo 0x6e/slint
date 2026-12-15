@@ -151,7 +151,7 @@ fn native_drag_falls_back_to_in_window() {
     assert!(ui.get_dragging(), "start_drag should have taken the drag over");
 
     // The native start "fails": fall back to the in-window drag, as a backend does.
-    WindowInner::from_pub(ui.window()).start_in_window_drag();
+    WindowInner::from_public_window(ui.window()).start_in_window_drag();
 
     // The in-window machinery now drives it: move over the DropArea (bottom half), then release.
     ui.window()

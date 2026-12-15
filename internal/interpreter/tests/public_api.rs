@@ -22,7 +22,8 @@ fn compile(code: &str, name: &str) -> ComponentInstance {
 }
 
 fn send_mouse_click(instance: &ComponentInstance, x: f32, y: f32) {
-    let adapter = i_slint_core::window::WindowInner::from_pub(instance.window()).window_adapter();
+    let adapter =
+        i_slint_core::window::WindowInner::from_public_window(instance.window()).window_adapter();
     i_slint_backend_testing::testing_backend::send_mouse_click(x, y, &adapter);
 }
 
@@ -365,7 +366,8 @@ fn every_item_has_element_infos() {
         }
     }
 
-    let item_tree = i_slint_core::window::WindowInner::from_pub(instance.window()).component();
+    let item_tree =
+        i_slint_core::window::WindowInner::from_public_window(instance.window()).component();
     let mut missing = Vec::new();
     visit(ItemRc::new_root(item_tree), &mut missing);
     assert_eq!(missing, Vec::<u32>::new(), "items without element infos");

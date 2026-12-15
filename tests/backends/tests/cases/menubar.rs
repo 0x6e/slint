@@ -22,7 +22,7 @@ fn native_menu_bar_does_not_leak_the_window_adapter() {
     let app = App::new().unwrap();
 
     let adapter = std::rc::Rc::downgrade(
-        &i_slint_core::window::WindowInner::from_pub(app.window()).window_adapter(),
+        &i_slint_core::window::WindowInner::from_public_window(app.window()).window_adapter(),
     );
 
     app.hide().unwrap();

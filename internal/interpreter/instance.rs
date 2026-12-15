@@ -286,7 +286,7 @@ impl Drop for Instance {
         if let Some(internal) = adapter.internal(i_slint_core::InternalToken) {
             internal.unregister_item_tree(item_tree_ref, &mut items.iter().copied());
         }
-        let window_inner = i_slint_core::window::WindowInner::from_pub(adapter.window());
+        let window_inner = i_slint_core::window::WindowInner::from_public_window(adapter.window());
         let to_close_popups = window_inner
             .active_popups()
             .iter()
@@ -425,7 +425,7 @@ impl Instance {
         let Some(adapter) = self.window_adapter_or_default() else { return };
         let Some(self_rc) = self.self_weak.get().and_then(|w| w.upgrade()) else { return };
         let _ = self.window_attached.set(());
-        i_slint_core::window::WindowInner::from_pub(adapter.window())
+        i_slint_core::window::WindowInner::from_public_window(adapter.window())
             .set_component(&VRc::into_dyn(self_rc));
     }
 }
@@ -624,7 +624,9 @@ impl Instance {
         resources: Rc<crate::component::Resources>,
     ) -> VRc<ItemTreeVTable, Instance> {
         let context =
-            i_slint_core::window::WindowInner::from_pub(window_adapter.window()).context().clone();
+            i_slint_core::window::WindowInner::from_public_window(window_adapter.window())
+                .context()
+                .clone();
         Self::new_with_options(
             compilation_unit,
             public_component_index,
@@ -663,7 +665,9 @@ impl Instance {
         resources: Rc<crate::component::Resources>,
     ) -> VRc<ItemTreeVTable, Instance> {
         let context =
-            i_slint_core::window::WindowInner::from_pub(window_adapter.window()).context().clone();
+            i_slint_core::window::WindowInner::from_public_window(window_adapter.window())
+                .context()
+                .clone();
         Self::new_with_options(
             compilation_unit,
             public_component_index,

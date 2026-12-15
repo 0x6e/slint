@@ -463,7 +463,7 @@ impl JavaHelper {
             let now_nanos = self
                 .with_jni_env(|env, _| JavaSystem::nano_time(env))
                 .unwrap_or_else(|e| print_jni_error(&self.1, e));
-            let ctx = i_slint_core::window::WindowInner::from_pub(window).context();
+            let ctx = i_slint_core::window::WindowInner::from_public_window(window).context();
             i_slint_core::animations::Instant::now(ctx).as_nanos() as i64 - now_nanos
         });
         Duration::from_nanos(event_nanos.saturating_add(*offset).max(0) as u64).into()
@@ -804,7 +804,7 @@ fn callback_update_text<'local>(
 
             // Only the changed part of the text is replaced, so that a selection or composition
             // change doesn't edit the text.
-            let focus_item = i_slint_core::window::WindowInner::from_pub(&adaptor.window)
+            let focus_item = i_slint_core::window::WindowInner::from_public_window(&adaptor.window)
                 .focus_item
                 .borrow()
                 .upgrade();
@@ -897,7 +897,7 @@ fn callback_set_night_mode<'local>(
 ) -> Result<(), jni::errors::Error> {
     i_slint_core::api::invoke_from_event_loop(move || {
         if let Some(w) = CURRENT_WINDOW.with_borrow(|x| x.upgrade()) {
-            let ctx = i_slint_core::window::WindowInner::from_pub(&w.window).context();
+            let ctx = i_slint_core::window::WindowInner::from_public_window(&w.window).context();
             w.java_helper.set_system_colors(ctx, night_mode);
         }
     })
@@ -916,7 +916,7 @@ fn callback_set_font_scale<'local>(
     let Some(size) = font_scale_to_logical_length(font_scale) else { return Ok(()) };
     i_slint_core::api::invoke_from_event_loop(move || {
         if let Some(w) = CURRENT_WINDOW.with_borrow(|x| x.upgrade()) {
-            let ctx = i_slint_core::window::WindowInner::from_pub(&w.window).context();
+            let ctx = i_slint_core::window::WindowInner::from_public_window(&w.window).context();
             ctx.set_platform_default_font_size(Some(size));
         }
     })
@@ -933,10 +933,11 @@ fn callback_move_cursor_handle<'local>(
 ) -> Result<(), jni::errors::Error> {
     i_slint_core::api::invoke_from_event_loop(move || {
         if let Some(adaptor) = CURRENT_WINDOW.with_borrow(|x| x.upgrade()) {
-            if let Some(focus_item) = i_slint_core::window::WindowInner::from_pub(&adaptor.window)
-                .focus_item
-                .borrow()
-                .upgrade()
+            if let Some(focus_item) =
+                i_slint_core::window::WindowInner::from_public_window(&adaptor.window)
+                    .focus_item
+                    .borrow()
+                    .upgrade()
             {
                 if let Some(text_input) = focus_item.downcast::<i_slint_core::items::TextInput>() {
                     adaptor.show_cursor_handles.set(true);
@@ -1004,10 +1005,11 @@ fn callback_popup_menu_action<'local>(
 ) -> Result<(), jni::errors::Error> {
     i_slint_core::api::invoke_from_event_loop(move || {
         if let Some(adaptor) = CURRENT_WINDOW.with_borrow(|x| x.upgrade()) {
-            if let Some(focus_item) = i_slint_core::window::WindowInner::from_pub(&adaptor.window)
-                .focus_item
-                .borrow()
-                .upgrade()
+            if let Some(focus_item) =
+                i_slint_core::window::WindowInner::from_public_window(&adaptor.window)
+                    .focus_item
+                    .borrow()
+                    .upgrade()
             {
                 if let Some(text_input) = focus_item.downcast::<i_slint_core::items::TextInput>() {
                     let text_input = text_input.as_pin_ref();
@@ -1035,7 +1037,7 @@ fn callback_set_cursor_blink_suspended<'local>(
 ) -> Result<(), jni::errors::Error> {
     i_slint_core::api::invoke_from_event_loop(move || {
         if let Some(adaptor) = CURRENT_WINDOW.with_borrow(|x| x.upgrade()) {
-            i_slint_core::window::WindowInner::from_pub(&adaptor.window)
+            i_slint_core::window::WindowInner::from_public_window(&adaptor.window)
                 .set_cursor_blink_suspended(suspended);
         }
     })

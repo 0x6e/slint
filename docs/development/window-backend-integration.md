@@ -411,13 +411,13 @@ The window API uses both: `WindowAdapter::position()` and `size()` are physical,
 
 ```rust
 // Get current focus
-let focus = WindowInner::from_pub(&window).focus_item.borrow().clone();
+let focus = WindowInner::from_public_window(&window).focus_item.borrow().clone();
 
 // Check scale factor
-let scale = WindowInner::from_pub(&window).scale_factor();
+let scale = WindowInner::from_public_window(&window).scale_factor();
 
 // Check active popups
-let popups = WindowInner::from_pub(&window).active_popups();
+let popups = WindowInner::from_public_window(&window).active_popups();
 ```
 
 ## Testing

@@ -831,7 +831,7 @@ cpp! {{
             return rust!(Slint_accessible_window_rustItem [m_data: &mut SlintAccessibleWindowData as "void*"]
                     -> *const ItemWeak as "void*" {
                 m_data.root_item = m_data.window.upgrade().map_or_else(ItemWeak::default, |w| {
-                    ItemRc::new_root(WindowInner::from_pub(&w.window).component()).downgrade()
+                    ItemRc::new_root(WindowInner::from_public_window(&w.window).component()).downgrade()
                 });
                 &raw const m_data.root_item
             });

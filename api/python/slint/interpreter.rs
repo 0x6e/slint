@@ -577,7 +577,7 @@ impl ComponentInstance {
     }
 
     fn _process_pending_events(&self) {
-        let window = i_slint_core::window::WindowInner::from_pub(self.instance.window());
+        let window = i_slint_core::window::WindowInner::from_public_window(self.instance.window());
         window.context().run_change_handlers();
         window.ensure_tree_instantiated();
     }

@@ -26,7 +26,7 @@ export component TestCase {
 use slint::{platform::WindowEvent, LogicalPosition};
 
 let instance = TestCase::new().unwrap();
-let inner = slint_testing::WindowInner::from_pub(&instance.window());
+let inner = slint_testing::WindowInner::from_public_window(&instance.window());
 
 // Disabled: hovering and waiting past the show delay does not show the tooltip.
 assert_eq!(instance.get_init_count(), 0);

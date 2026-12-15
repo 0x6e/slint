@@ -33,7 +33,7 @@ fn formatting_follows_the_windows_locale() {
     let _window = common::setup(64, 64);
 
     let ui = TestComponent::new().unwrap();
-    let context = WindowInner::from_pub(ui.window()).context();
+    let context = WindowInner::from_public_window(ui.window()).context();
 
     context.set_locale("C");
     assert_eq!(ui.get_as_string(), "1.5");

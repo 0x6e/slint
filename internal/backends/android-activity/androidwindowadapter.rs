@@ -120,7 +120,8 @@ impl i_slint_core::window::WindowAdapterInternal for AndroidWindowAdapter {
         match request {
             InputMethodRequest::Enable(props) => {
                 self.pending_ime_update.take();
-                let focus_item = WindowInner::from_pub(&self.window).focus_item.borrow().clone();
+                let focus_item =
+                    WindowInner::from_public_window(&self.window).focus_item.borrow().clone();
                 let new_client = self.ime_client.replace(focus_item.clone()) != focus_item;
                 self.java_helper
                     .set_imm_data(
@@ -135,7 +136,7 @@ impl i_slint_core::window::WindowAdapterInternal for AndroidWindowAdapter {
                     .unwrap_or_else(|e| print_jni_error(&self.app, e));
 
                 if let Some(focus_item) =
-                    WindowInner::from_pub(&self.window).focus_item.borrow().upgrade()
+                    WindowInner::from_public_window(&self.window).focus_item.borrow().upgrade()
                 {
                     if let Some(text_input) =
                         focus_item.downcast::<i_slint_core::items::TextInput>()
@@ -318,7 +319,7 @@ impl AndroidWindowAdapter {
             }
             PollEvent::Main(MainEvent::GainedFocus) => {
                 self.java_helper
-                    .set_motion_preference(WindowInner::from_pub(&self.window).context());
+                    .set_motion_preference(WindowInner::from_public_window(&self.window).context());
                 self.window.dispatch_event_with_result(WindowEvent::WindowActiveChanged(true))?;
             }
             PollEvent::Main(MainEvent::LostFocus) => {
@@ -335,7 +336,7 @@ impl AndroidWindowAdapter {
                     self.window.dispatch_event_with_result(WindowEvent::Resized {
                         size: self.size().to_logical(scale_factor),
                     })?;
-                    WindowInner::from_pub(&self.window).set_window_item_safe_area(
+                    WindowInner::from_public_window(&self.window).set_window_item_safe_area(
                         self.internal(i_slint_core::InternalToken)
                             .map(|internal| internal.safe_area_inset().to_logical(scale_factor))
                             .unwrap_or_default(),
@@ -674,7 +675,7 @@ impl AndroidWindowAdapter {
         self.window.dispatch_event_with_result(WindowEvent::Resized {
             size: size.to_logical(scale_factor),
         })?;
-        WindowInner::from_pub(&self.window).set_window_item_safe_area(
+        WindowInner::from_public_window(&self.window).set_window_item_safe_area(
             self.internal(i_slint_core::InternalToken)
                 .map(|internal| internal.safe_area_inset().to_logical(scale_factor))
                 .unwrap_or_default(),
@@ -710,7 +711,7 @@ impl AndroidWindowAdapter {
         keyboard: PhysicalEdges,
     ) {
         let scale_factor = self.window.scale_factor();
-        WindowInner::from_pub(&self.window)
+        WindowInner::from_public_window(&self.window)
             .set_window_item_safe_area(safe_area.to_logical(scale_factor));
 
         let window_origin = window_origin.to_logical(scale_factor);
@@ -755,8 +756,10 @@ impl AndroidWindowAdapter {
 fn long_press_timeout() {
     let Some(adaptor) = CURRENT_WINDOW.with_borrow(|x| x.upgrade()) else { return };
     let Some(current) = adaptor.long_press.take() else { return };
-    if let Some(focus_item) =
-        i_slint_core::window::WindowInner::from_pub(&adaptor.window).focus_item.borrow().upgrade()
+    if let Some(focus_item) = i_slint_core::window::WindowInner::from_public_window(&adaptor.window)
+        .focus_item
+        .borrow()
+        .upgrade()
     {
         if let Some(text_input) = focus_item.downcast::<i_slint_core::items::TextInput>() {
             let text_input = text_input.as_pin_ref();

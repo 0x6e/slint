@@ -1606,7 +1606,7 @@ fn offer_native_drag(
             // The backend took over (and defers the actual drag). Stash it so it can report
             // completion or fall back, and so a drop back onto this window restores the data.
             let drag = crate::window::NativePendingDrag { request, source, seed_position };
-            crate::window::WindowInner::from_pub(window_adapter.window())
+            crate::window::WindowInner::from_public_window(window_adapter.window())
                 .set_native_drag(Some(drag));
             drag_area.dragging.set(true);
             return;
@@ -2056,14 +2056,15 @@ fn send_mouse_event_to_item(
             (true, replaying.unwrap())
         }
         InputEventFilterResult::DelayForwarding(duration) => {
-            let timer = WindowInner::from_pub(window_adapter.window()).context().new_timer();
+            let timer =
+                WindowInner::from_public_window(window_adapter.window()).context().new_timer();
             let w = Rc::downgrade(window_adapter);
             timer.start(
                 crate::timers::TimerMode::SingleShot,
                 Duration::from_millis(duration),
                 move || {
                     if let Some(w) = w.upgrade() {
-                        WindowInner::from_pub(w.window()).process_delayed_event();
+                        WindowInner::from_public_window(w.window()).process_delayed_event();
                     }
                 },
             );

@@ -257,7 +257,7 @@ pub fn unregister_item_tree<Base>(
         }
 
         // Close popups that were part of a component that just got deleted
-        let window_inner = crate::window::WindowInner::from_pub(window_adapter.window());
+        let window_inner = crate::window::WindowInner::from_public_window(window_adapter.window());
         let to_close_popups = window_inner
             .active_popups()
             .iter()
@@ -738,7 +738,8 @@ impl ItemRc {
         let mut pos = self.map_to_item_tree_impl(p, |_| false);
         // If the component is in a popup of type ChildWindow we have to consider the location of that as well
         if let Some(window_adapter) = self.window_adapter() {
-            let window_inner = crate::window::WindowInner::from_pub(window_adapter.window());
+            let window_inner =
+                crate::window::WindowInner::from_public_window(window_adapter.window());
             let active_popups = window_inner.active_popups();
             for popup in active_popups.iter() {
                 if let crate::window::PopupWindowLocation::ChildWindow(location) = &popup.location {

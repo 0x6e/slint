@@ -304,7 +304,7 @@ impl SlintContext {
     /// with this context.
     pub fn create_window_adapter(&self) -> Result<Rc<dyn WindowAdapter>, PlatformError> {
         let adapter = self.platform().create_window_adapter()?;
-        crate::window::WindowInner::from_pub(adapter.window()).set_context(self.clone());
+        crate::window::WindowInner::from_public_window(adapter.window()).set_context(self.clone());
         Ok(adapter)
     }
 

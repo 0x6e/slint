@@ -479,11 +479,12 @@ impl crate::properties::PropertyDirtyHandler for WindowPropertiesTracker {
     fn notify(self: Pin<&Self>) {
         let win = self.window_adapter_weak.clone();
         let Some(adapter) = win.upgrade() else { return };
-        WindowInner::from_pub(adapter.window()).context().single_shot(
+        WindowInner::from_public_window(adapter.window()).context().single_shot(
             Default::default(),
             move || {
                 if let Some(window_adapter) = win.upgrade() {
-                    WindowInner::from_pub(window_adapter.window()).update_window_properties();
+                    WindowInner::from_public_window(window_adapter.window())
+                        .update_window_properties();
                 };
             },
         )
@@ -504,11 +505,11 @@ impl crate::properties::PropertyDirtyHandler for PopupWindowPropertiesTracker {
         let Some(parent_adapter) = parent.upgrade() else { return };
         // Use a timer here, so if we change multiple properties at the same time not multiple notifications are send
         // This timer will delay for the next evaluation
-        WindowInner::from_pub(parent_adapter.window()).context().single_shot(
+        WindowInner::from_public_window(parent_adapter.window()).context().single_shot(
             Default::default(),
             move || {
                 if let Some(parent_adapter) = parent.upgrade() {
-                    WindowInner::from_pub(parent_adapter.window())
+                    WindowInner::from_public_window(parent_adapter.window())
                         .update_popup_properties(popup_id);
                 }
             },
@@ -763,16 +764,19 @@ fn collect_popups_to_close(
 ) {
     if walk_own_popups {
         to_close.extend(
-            WindowInner::from_pub(window_adapter.window()).outermost_auto_close_popup_in_chain(),
+            WindowInner::from_public_window(window_adapter.window())
+                .outermost_auto_close_popup_in_chain(),
         );
     }
     // Reaches popups of child windows that aren't popups themselves,
     // such as a non-modal dialog: main window -> dialog -> popup.
     // A press in the main window then closes the dialog's popup.
-    for child in WindowInner::from_pub(window_adapter.window()).children() {
+    for child in WindowInner::from_public_window(window_adapter.window()).children() {
         // A popup window is on the chain that its parent walks.
-        let is_popup =
-            WindowInner::from_pub(child.window()).kind.get().is_some_and(WindowKind::is_popup);
+        let is_popup = WindowInner::from_public_window(child.window())
+            .kind
+            .get()
+            .is_some_and(WindowKind::is_popup);
         collect_popups_to_close(&child, !is_popup, to_close);
     }
 }
@@ -884,7 +888,7 @@ impl WindowInner {
         let weak = Rc::downgrade(&window_adapter);
         self.context().single_shot(Default::default(), move || {
             if let Some(window_adapter) = weak.upgrade() {
-                WindowInner::from_pub(window_adapter.window()).update_window_properties();
+                WindowInner::from_public_window(window_adapter.window()).update_window_properties();
             }
         })
     }
@@ -1137,7 +1141,8 @@ impl WindowInner {
             .then(|| self.parent_window_adapter())
             .flatten()
             .unwrap_or_else(|| window_adapter.clone());
-        let active_popups = &WindowInner::from_pub(to_check_window_adapter.window()).active_popups;
+        let active_popups =
+            &WindowInner::from_public_window(to_check_window_adapter.window()).active_popups;
         if pressed_event {
             self.had_popup_on_press.set(!active_popups.borrow().is_empty());
         }
@@ -1380,10 +1385,10 @@ impl WindowInner {
         }
 
         if let Some(popup_id) = popup_to_close {
-            WindowInner::from_pub(to_check_window_adapter.window()).close_popup(popup_id);
+            WindowInner::from_public_window(to_check_window_adapter.window()).close_popup(popup_id);
         }
         for (window_adapter, popup_id) in popups_to_close {
-            WindowInner::from_pub(window_adapter.window()).close_popup(popup_id);
+            WindowInner::from_public_window(window_adapter.window()).close_popup(popup_id);
         }
 
         self.ensure_tree_instantiated();
@@ -1638,7 +1643,7 @@ impl WindowInner {
         {
             // Closes top most popup on ESC key pressed when policy is not no-auto-close
             let adapter = self.parent_window_adapter().unwrap_or_else(|| self.window_adapter());
-            let window = WindowInner::from_pub(adapter.window());
+            let window = WindowInner::from_public_window(adapter.window());
 
             let close_on_escape = if let Some(popup) = window.active_popups.borrow().last() {
                 popup.close_policy == PopupClosePolicy::CloseOnClick
@@ -1832,7 +1837,7 @@ impl WindowInner {
                 }
                 let Some(item) = item.upgrade() else { return };
                 let Some(window_adapter) = window_adapter.upgrade() else { return };
-                WindowInner::from_pub(window_adapter.window()).set_focus_item(
+                WindowInner::from_public_window(window_adapter.window()).set_focus_item(
                     &item,
                     false,
                     FocusReason::Programmatic,
@@ -2368,7 +2373,7 @@ impl WindowInner {
             .window_adapter()
             .internal(crate::InternalToken)
             .and_then(|s| s.create_child_window_adapter(kind))?;
-        let child = WindowInner::from_pub(adapter.window());
+        let child = WindowInner::from_public_window(adapter.window());
         if let Some(ctx) = self.try_context() {
             child.set_context(ctx.clone());
         }
@@ -2381,13 +2386,14 @@ impl WindowInner {
         let this = &self.window_adapter_weak;
         let old = self.parent.replace(parent.map(Rc::downgrade));
         if let Some(old) = old.and_then(|old| old.upgrade()) {
-            WindowInner::from_pub(old.window())
+            WindowInner::from_public_window(old.window())
                 .children
                 .borrow_mut()
                 .retain(|c| !Weak::ptr_eq(c, this));
         }
         if let Some(parent) = parent {
-            let mut children = WindowInner::from_pub(parent.window()).children.borrow_mut();
+            let mut children =
+                WindowInner::from_public_window(parent.window()).children.borrow_mut();
             // Clean up dead windows because children() is called only on mouse press and
             // when hovering with tooltips the list would increase
             children.retain(|c| c.strong_count() > 0);
@@ -2532,8 +2538,8 @@ impl WindowInner {
                 )
             } else {
                 let popup_window = popup_window_adapter.window();
-                WindowInner::from_pub(popup_window).set_component(popup_componentrc);
-                WindowInner::from_pub(popup_window).kind.set(Some(window_kind));
+                WindowInner::from_public_window(popup_window).set_component(popup_componentrc);
+                WindowInner::from_public_window(popup_window).kind.set(Some(window_kind));
                 popup_window.set_position(LogicalPosition::from_euclid(position));
                 popup_window.set_size(WindowSize::Logical(LogicalSize::from_euclid(size)));
 
@@ -2624,8 +2630,8 @@ impl WindowInner {
                 }
             }
             PopupWindowLocation::TopLevel(adapter) => {
-                WindowInner::from_pub(adapter.window()).close_all_popups();
-                WindowInner::from_pub(adapter.window()).kind.set(None);
+                WindowInner::from_public_window(adapter.window()).close_all_popups();
+                WindowInner::from_public_window(adapter.window()).kind.set(None);
                 let _ = adapter.set_visible(false);
             }
         }
@@ -2669,7 +2675,7 @@ impl WindowInner {
         let Some(parent_adapter) = self.parent_window_adapter() else {
             return false;
         };
-        let parent = WindowInner::from_pub(parent_adapter.window());
+        let parent = WindowInner::from_public_window(parent_adapter.window());
         let popup_id = parent
             .active_popups
             .borrow()
@@ -2699,7 +2705,7 @@ impl WindowInner {
         let mut window_adapter = self.window_adapter();
         loop {
             let next = {
-                let window = WindowInner::from_pub(window_adapter.window());
+                let window = WindowInner::from_public_window(window_adapter.window());
                 let popups = window.active_popups.borrow();
                 let Some(popup) = popups.last() else { break };
                 if popup.close_policy == PopupClosePolicy::NoAutoClose {
@@ -2978,7 +2984,7 @@ impl WindowInner {
     }
 
     /// Private access to the WindowInner for a given window.
-    pub fn from_pub(window: &crate::api::Window) -> &Self {
+    pub fn from_public_window(window: &crate::api::Window) -> &Self {
         &window.0
     }
 
@@ -3142,7 +3148,7 @@ pub mod ffi {
     ) {
         unsafe {
             let window_adapter = &*(handle as *const Rc<dyn WindowAdapter>);
-            WindowInner::from_pub(window_adapter.window()).ensure_tree_instantiated();
+            WindowInner::from_public_window(window_adapter.window()).ensure_tree_instantiated();
         }
     }
 
@@ -3188,7 +3194,7 @@ pub mod ffi {
                 core::mem::size_of::<WindowAdapterRcOpaque>()
             );
             let window_adapter = &*(handle as *const Rc<dyn WindowAdapter>);
-            WindowInner::from_pub(window_adapter.window()).scale_factor()
+            WindowInner::from_public_window(window_adapter.window()).scale_factor()
         }
     }
 
@@ -3200,7 +3206,7 @@ pub mod ffi {
     ) {
         unsafe {
             let window_adapter = &*(handle as *const Rc<dyn WindowAdapter>);
-            WindowInner::from_pub(window_adapter.window()).set_const_scale_factor(value)
+            WindowInner::from_public_window(window_adapter.window()).set_const_scale_factor(value)
         }
     }
 
@@ -3215,7 +3221,7 @@ pub mod ffi {
                 core::mem::size_of::<WindowAdapterRcOpaque>()
             );
             let window_adapter = &*(handle as *const Rc<dyn WindowAdapter>);
-            WindowInner::from_pub(window_adapter.window()).text_input_focused()
+            WindowInner::from_public_window(window_adapter.window()).text_input_focused()
         }
     }
 
@@ -3227,7 +3233,7 @@ pub mod ffi {
     ) {
         unsafe {
             let window_adapter = &*(handle as *const Rc<dyn WindowAdapter>);
-            WindowInner::from_pub(window_adapter.window()).set_text_input_focused(value)
+            WindowInner::from_public_window(window_adapter.window()).set_text_input_focused(value)
         }
     }
 
@@ -3241,7 +3247,7 @@ pub mod ffi {
     ) {
         unsafe {
             let window_adapter = &*(handle as *const Rc<dyn WindowAdapter>);
-            WindowInner::from_pub(window_adapter.window())
+            WindowInner::from_public_window(window_adapter.window())
                 .set_focus_item(focus_item, set_focus, reason)
         }
     }
@@ -3254,7 +3260,7 @@ pub mod ffi {
     ) {
         unsafe {
             let window_adapter = &*(handle as *const Rc<dyn WindowAdapter>);
-            WindowInner::from_pub(window_adapter.window()).set_component(component)
+            WindowInner::from_public_window(window_adapter.window()).set_component(component)
         }
     }
 
@@ -3281,7 +3287,7 @@ pub mod ffi {
                 user_data: is_open_setter_user_data,
             };
             let window_adapter = &*(handle as *const Rc<dyn WindowAdapter>);
-            WindowInner::from_pub(window_adapter.window()).show_popup(
+            WindowInner::from_public_window(window_adapter.window()).show_popup(
                 popup,
                 Box::new(move || with_user_data.call()),
                 close_policy,
@@ -3303,7 +3309,7 @@ pub mod ffi {
     ) -> bool {
         unsafe {
             let window_adapter = &*(handle as *const Rc<dyn WindowAdapter>);
-            match WindowInner::from_pub(window_adapter.window())
+            match WindowInner::from_public_window(window_adapter.window())
                 .create_child_window_adapter(window_kind)
             {
                 Some(wa) => {
@@ -3323,7 +3329,7 @@ pub mod ffi {
     ) {
         unsafe {
             let window_adapter = &*(handle as *const Rc<dyn WindowAdapter>);
-            WindowInner::from_pub(window_adapter.window()).close_popup(popup_id);
+            WindowInner::from_public_window(window_adapter.window()).close_popup(popup_id);
         }
     }
 
@@ -3537,7 +3543,7 @@ pub mod ffi {
     ) -> bool {
         unsafe {
             let window_adapter = &*(handle as *const Rc<dyn WindowAdapter>);
-            WindowInner::from_pub(window_adapter.window()).show_native_popup_menu(
+            WindowInner::from_public_window(window_adapter.window()).show_native_popup_menu(
                 context_menu.clone(),
                 position,
                 parent_item,

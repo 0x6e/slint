@@ -216,7 +216,7 @@ impl Item for NativeSlider {
             }
             MouseEvent::Pressed { position: pos, button: PointerEventButton::Left, .. } => {
                 if !self.has_focus() {
-                    WindowInner::from_pub(window_adapter.window()).set_focus_item(
+                    WindowInner::from_public_window(window_adapter.window()).set_focus_item(
                         self_rc,
                         true,
                         FocusReason::PointerClick,

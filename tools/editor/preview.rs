@@ -2197,8 +2197,9 @@ fn previewed_component_changed() {
             if let Some(api) = preview_state.api.upgrade() {
                 let properties_api = preview_state.properties.upgrade().unwrap();
                 if let Some(editor_ui) = &preview_state.editor_ui {
-                    let win = i_slint_core::window::WindowInner::from_pub(editor_ui.window())
-                        .window_adapter();
+                    let win =
+                        i_slint_core::window::WindowInner::from_public_window(editor_ui.window())
+                            .window_adapter();
                     let palettes =
                         ui::palette::collect_palette(&document_cache, &previewed_url, &win);
                     ui::palette::set_palette(&properties_api, palettes);
@@ -2703,10 +2704,11 @@ fn set_preview_factory(
     behavior: LoadBehavior,
 ) {
     if behavior != LoadBehavior::Reload || !editor_ui.global::<ui::Displays>().get_picker_open() {
-        i_slint_core::window::WindowInner::from_pub(editor_ui.window()).close_all_popups();
+        i_slint_core::window::WindowInner::from_public_window(editor_ui.window())
+            .close_all_popups();
     }
 
-    let _ = i_slint_core::window::WindowInner::from_pub(editor_ui.window())
+    let _ = i_slint_core::window::WindowInner::from_public_window(editor_ui.window())
         .context()
         .set_log_message_handler(Some(Box::new(|log_message| {
             let message = log_message.message_arguments().to_string();
@@ -2947,8 +2949,9 @@ fn set_selected_element(
                 })
             {
                 if let Some(editor_ui) = &preview_state.editor_ui {
-                    let win = i_slint_core::window::WindowInner::from_pub(editor_ui.window())
-                        .window_adapter();
+                    let win =
+                        i_slint_core::window::WindowInner::from_public_window(editor_ui.window())
+                            .window_adapter();
                     let palettes = ui::palette::collect_palette(&document_cache, &uri, &win);
                     ui::palette::set_palette(&properties_api, palettes);
                 }
@@ -3121,7 +3124,8 @@ fn update_preview_area(
 
     editor_ui.show().and_then(|_| {
         if matches!(behavior, LoadBehavior::BringWindowToFront) {
-            let window_inner = i_slint_core::window::WindowInner::from_pub(editor_ui.window());
+            let window_inner =
+                i_slint_core::window::WindowInner::from_public_window(editor_ui.window());
             if let Some(window_adapter_internal) =
                 window_inner.window_adapter().internal(i_slint_core::InternalToken)
             {
@@ -3609,7 +3613,8 @@ mod tests {
             i_slint_editor_preview::ByteFormat::Utf8,
         )
         .unwrap();
-        i_slint_core::window::WindowInner::from_pub(editor.window()).draw_contents(|_, _| ());
+        i_slint_core::window::WindowInner::from_public_window(editor.window())
+            .draw_contents(|_, _| ());
         if let Some(name) = loaded_component_name {
             PREVIEW_STATE.with_borrow_mut(|state| {
                 state.current_previewed_component.as_mut().unwrap().component = Some(name);

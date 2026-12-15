@@ -115,8 +115,10 @@ impl LiveReloadingComponent {
             Some(context) => definition.create_with_context(context)?,
             None => definition.create()?,
         };
-        self_mut.window_adapter =
-            Some(i_slint_core::window::WindowInner::from_pub(instance.window()).window_adapter());
+        self_mut.window_adapter = Some(
+            i_slint_core::window::WindowInner::from_public_window(instance.window())
+                .window_adapter(),
+        );
         self_mut.instance = Some(instance);
         drop(self_mut);
         Ok(self_rc)

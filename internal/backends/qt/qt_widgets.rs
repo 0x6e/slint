@@ -92,7 +92,7 @@ macro_rules! fn_render {
                     &|callback| {
                         self.animation_tracker();
                         let active = item_rc.window_adapter().is_some_and(|window_adapter| {
-                            WindowInner::from_pub(window_adapter.window()).active()
+                            WindowInner::from_public_window(window_adapter.window()).active()
                         });
                         let $initial_state = initial_state(active);
                         let geo = item_rc.geometry();

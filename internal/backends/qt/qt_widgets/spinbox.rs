@@ -255,7 +255,7 @@ impl Item for NativeSpinBox {
             && !self.has_focus()
             && !self.read_only()
         {
-            WindowInner::from_pub(window_adapter.window()).set_focus_item(
+            WindowInner::from_public_window(window_adapter.window()).set_focus_item(
                 self_rc,
                 true,
                 FocusReason::PointerClick,
