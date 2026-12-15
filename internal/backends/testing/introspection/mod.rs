@@ -271,7 +271,7 @@ impl IntrospectionState {
             self.windows.borrow().values().filter_map(|w| w.window_adapter.upgrade()).collect();
         adapters
             .iter()
-            .filter_map(|adapter| WindowInner::from_pub(adapter.window()).try_component())
+            .filter_map(|adapter| WindowInner::from_public_window(adapter.window()).try_component())
             .map(|item_tree| RootWrapper(&item_tree).root_element())
             .collect()
     }
@@ -320,13 +320,13 @@ impl IntrospectionState {
         let adapters: Vec<_> =
             self.windows.borrow().values().filter_map(|w| w.window_adapter.upgrade()).collect();
         for adapter in adapters {
-            WindowInner::from_pub(adapter.window()).ensure_tree_instantiated();
+            WindowInner::from_public_window(adapter.window()).ensure_tree_instantiated();
         }
     }
 
     pub fn root_element_handle(&self, window_index: ArenaIndex) -> Result<ArenaIndex, String> {
         let adapter = self.window_adapter(window_index)?;
-        let item_tree = WindowInner::from_pub(adapter.window())
+        let item_tree = WindowInner::from_public_window(adapter.window())
             .try_component()
             .ok_or_else(|| "Window shows no component".to_string())?;
         Ok(self.element_to_handle(RootWrapper(&item_tree).root_element()))
@@ -466,7 +466,7 @@ impl IntrospectionState {
     ) -> Result<Vec<ElementHandle>, String> {
         let adapter = self.window_adapter(window_index)?;
         let window = adapter.window();
-        let item_tree = WindowInner::from_pub(window).component();
+        let item_tree = WindowInner::from_public_window(window).component();
         let root = RootWrapper(&item_tree);
         // Without debug info there are no ids to match, so report that rather than
         // an empty result that reads like "no such element" (#13225).
@@ -1249,7 +1249,7 @@ pub(crate) mod dispatch {
 
 #[cfg(test)]
 fn window_adapter_for_test(app: &impl slint::ComponentHandle) -> std::rc::Rc<dyn WindowAdapter> {
-    WindowInner::from_pub(app.window()).window_adapter()
+    WindowInner::from_public_window(app.window()).window_adapter()
 }
 
 #[test]
@@ -1265,7 +1265,7 @@ fn test_element_handle_is_interned() {
 
     state.add_window(&adapter);
     let root = state.root_element_handle(state.window_handles()[0]).unwrap();
-    let item_tree = WindowInner::from_pub(adapter.window()).component();
+    let item_tree = WindowInner::from_public_window(adapter.window()).component();
 
     assert_eq!(
         state.element_to_handle(RootWrapper(&item_tree).root_element()),
@@ -1314,8 +1314,8 @@ fn test_window_shown_again_has_the_new_root() {
     let window = state.window_handles()[0];
     let old_root = state.root_element_handle(window).unwrap();
 
-    let new_tree = WindowInner::from_pub(second.window()).component();
-    WindowInner::from_pub(adapter.window()).set_component(&new_tree);
+    let new_tree = WindowInner::from_public_window(second.window()).component();
+    WindowInner::from_public_window(adapter.window()).set_component(&new_tree);
     state.add_window(&adapter);
 
     assert_eq!(state.windows.borrow().len(), 1);
@@ -1367,7 +1367,7 @@ fn test_element_handle_is_recreated_after_eviction() {
     let evicted = state.root_element_handle(state.window_handles()[0]).unwrap();
 
     state.element_handles.borrow_mut().remove(evicted);
-    let item_tree = WindowInner::from_pub(adapter.window()).component();
+    let item_tree = WindowInner::from_public_window(adapter.window()).component();
     let recreated = state.element_to_handle(RootWrapper(&item_tree).root_element());
 
     assert_ne!(recreated, evicted, "the evicted slot was handed out again");
@@ -1446,7 +1446,7 @@ fn assert_kept_handle_survives_eviction(
 /// Mentions every element of `app`, as a walk of its tree does.
 #[cfg(test)]
 fn mention_window(state: &IntrospectionState, app: &hundred_rectangles::App) -> Vec<ArenaIndex> {
-    let tree = WindowInner::from_pub(slint::ComponentHandle::window(app)).component();
+    let tree = WindowInner::from_public_window(slint::ComponentHandle::window(app)).component();
     let elements = RootWrapper(&tree).root_element().query_descendants().find_all();
     assert!(elements.len() > 100, "only {} elements to mention", elements.len());
     elements.into_iter().map(|element| state.element_to_handle(element)).collect()

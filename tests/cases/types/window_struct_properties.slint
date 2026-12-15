@@ -28,7 +28,7 @@ export component TestCase inherits Window {
 let instance = TestCase::new().unwrap();
 assert!(instance.get_test());
 
-i_slint_core::window::WindowInner::from_pub(instance.window())
+i_slint_core::window::WindowInner::from_public_window(instance.window())
     .set_window_item_safe_area(i_slint_core::lengths::LogicalEdges::new(1., 2., 3., 4.));
 let edges = instance.get_edges();
 assert_eq!((edges.top, edges.bottom, edges.left, edges.right), (1., 2., 3., 4.));

@@ -1537,7 +1537,7 @@ impl ComponentDefinition {
         window: &Window,
     ) -> Result<ComponentInstance, PlatformError> {
         self.create_with_options(WindowOptions::UseExistingWindow(
-            WindowInner::from_pub(window).window_adapter(),
+            WindowInner::from_public_window(window).window_adapter(),
         ))
     }
 
@@ -1549,7 +1549,7 @@ impl ComponentDefinition {
         window: &Window,
         _: i_slint_core::InternalToken,
     ) -> Result<ComponentInstance, PlatformError> {
-        let adapter = WindowInner::from_pub(window).window_adapter();
+        let adapter = WindowInner::from_public_window(window).window_adapter();
         Ok(ComponentInstance { inner: self.inner.create_detached_with_existing_window(adapter) })
     }
 
@@ -1761,7 +1761,8 @@ impl ComponentInstance {
             self.inner.window_adapter_ref()?;
             // Eagerly instantiate repeaters and conditionals so that layout
             // bindings can see all instances without calling ensure_updated.
-            i_slint_core::window::WindowInner::from_pub(self.window()).ensure_tree_instantiated();
+            i_slint_core::window::WindowInner::from_public_window(self.window())
+                .ensure_tree_instantiated();
         }
         Ok(())
     }

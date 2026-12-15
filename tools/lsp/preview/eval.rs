@@ -26,7 +26,9 @@ impl EvalLocalContext {
         self.window_adapter
             .as_ref()
             .and_then(|adapter| {
-                i_slint_core::window::WindowInner::from_pub(adapter.window()).try_context().cloned()
+                i_slint_core::window::WindowInner::from_public_window(adapter.window())
+                    .try_context()
+                    .cloned()
             })
             .or_else(i_slint_core::SlintContext::current)
     }
@@ -435,7 +437,7 @@ fn handle_builtin_function(
         }
         BuiltinFunction::ColorScheme => {
             local_context.window_adapter.as_ref().map_or(Value::Void, |win| {
-                let inner = i_slint_core::window::WindowInner::from_pub(win.window());
+                let inner = i_slint_core::window::WindowInner::from_public_window(win.window());
                 let root = inner.component();
                 inner.context().color_scheme(Some(&root)).into()
             })

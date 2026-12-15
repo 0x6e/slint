@@ -1299,8 +1299,9 @@ fn update_previewed_component(preview_url: &Url, previewed_component: Option<Str
 
             if let Some(api) = preview_state.api.upgrade() {
                 if let Some(app_window) = &preview_state.app_window {
-                    let win = i_slint_core::window::WindowInner::from_pub(app_window.window())
-                        .window_adapter();
+                    let win =
+                        i_slint_core::window::WindowInner::from_public_window(app_window.window())
+                            .window_adapter();
                     let palettes = ui::palette::collect_palette(&document_cache, source_url, &win);
                     ui::palette::set_palette(&api, palettes);
                 }
@@ -1719,9 +1720,9 @@ fn set_preview_factory(
     behavior: LoadBehavior,
 ) {
     // Ensure that any popups are closed as they are related to the old factory
-    i_slint_core::window::WindowInner::from_pub(app_window.window()).close_all_popups();
+    i_slint_core::window::WindowInner::from_public_window(app_window.window()).close_all_popups();
 
-    let _ = i_slint_core::window::WindowInner::from_pub(app_window.window())
+    let _ = i_slint_core::window::WindowInner::from_public_window(app_window.window())
         .context()
         .set_log_message_handler(Some(Box::new(|log_message| {
             let message = log_message.message_arguments().to_string();
@@ -1972,8 +1973,9 @@ fn set_selected_element(
                     })
             {
                 if let Some(app_window) = &preview_state.app_window {
-                    let win = i_slint_core::window::WindowInner::from_pub(app_window.window())
-                        .window_adapter();
+                    let win =
+                        i_slint_core::window::WindowInner::from_public_window(app_window.window())
+                            .window_adapter();
                     let palettes = ui::palette::collect_palette(&document_cache, &uri, &win);
                     ui::palette::set_palette(&api, palettes);
                 }
@@ -2135,7 +2137,8 @@ fn update_preview_area(
 
     app_window.show().and_then(|_| {
         if matches!(behavior, LoadBehavior::BringWindowToFront) {
-            let window_inner = i_slint_core::window::WindowInner::from_pub(app_window.window());
+            let window_inner =
+                i_slint_core::window::WindowInner::from_public_window(app_window.window());
             if let Some(window_adapter_internal) =
                 window_inner.window_adapter().internal(i_slint_core::InternalToken)
             {

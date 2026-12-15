@@ -77,8 +77,9 @@ pub fn create_ui() -> Result<EditorUi, PlatformError> {
     brushes::setup(&ui.global::<Properties>());
     let weak = ui.as_weak();
     ui.global::<Api>().on_window_active(move || {
-        weak.upgrade()
-            .is_some_and(|ui| i_slint_core::window::WindowInner::from_pub(ui.window()).active())
+        weak.upgrade().is_some_and(|ui| {
+            i_slint_core::window::WindowInner::from_public_window(ui.window()).active()
+        })
     });
     let cursors = std::cell::RefCell::new(HashMap::<i32, slint::Image>::new());
     ui.global::<EditorCursors>().on_rotation_image(move |angle| {
@@ -1532,7 +1533,7 @@ pub fn ui_set_properties(
     document_cache: &i_slint_editor_preview::DocumentCache,
     properties: Option<properties::QueryPropertyResponse>,
 ) -> PropertyDeclarations {
-    let win = i_slint_core::window::WindowInner::from_pub(window).window_adapter();
+    let win = i_slint_core::window::WindowInner::from_public_window(window).window_adapter();
     let Some((next_element, declarations, next_model)) =
         property_view::map_properties_to_ui(document_cache, properties, &win)
     else {
@@ -3429,7 +3430,7 @@ mod tests {
         slint::platform::update_timers_and_animations();
         editor.invoke_focus_editor();
         inline.set_active(true);
-        i_slint_core::window::WindowInner::from_pub(editor.window())
+        i_slint_core::window::WindowInner::from_public_window(editor.window())
             .context()
             .run_change_handlers();
         let input = find_element(&editor, "Inline text editor");

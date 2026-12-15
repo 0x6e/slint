@@ -219,7 +219,7 @@ let instance = TestCase::new().unwrap();
 
 slint_testing::access_testing_window(instance.window(), |w| w.use_native_popup(true));
 
-let inner =  slint_testing::WindowInner::from_pub(&instance.window());
+let inner =  slint_testing::WindowInner::from_public_window(&instance.window());
 assert_eq!(inner.active_popups().len(), 0, "We don't have any open popup");
 
 // open popup2

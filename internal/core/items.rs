@@ -1512,7 +1512,7 @@ impl WindowItem {
         if !is_root_window_item(window_adapter, self_rc) {
             return false;
         }
-        let inner = WindowInner::from_pub(window_adapter.window());
+        let inner = WindowInner::from_public_window(window_adapter.window());
         let accepted = inner.request_close();
         if accepted && let Err(err) = inner.hide() {
             crate::debug_log!("Slint: Failed to hide window after close request: {err}");
@@ -1524,7 +1524,7 @@ impl WindowItem {
         if !is_root_window_item(window_adapter, self_rc) {
             return;
         }
-        let _ = WindowInner::from_pub(window_adapter.window()).hide();
+        let _ = WindowInner::from_public_window(window_adapter.window()).hide();
     }
 }
 
@@ -1535,7 +1535,7 @@ fn is_root_window_item(window_adapter: &Rc<dyn WindowAdapter>, self_rc: &ItemRc)
         return false;
     }
 
-    WindowInner::from_pub(window_adapter.window())
+    WindowInner::from_public_window(window_adapter.window())
         .try_component()
         .is_some_and(|component| VRc::ptr_eq(&component, self_rc.item_tree()))
 }
@@ -1619,7 +1619,7 @@ impl Item for ContextMenu {
             MouseEvent::Pressed { position, button: PointerEventButton::Left, .. } => {
                 let self_weak = _self_rc.downgrade();
                 let position = *position;
-                let ctx = WindowInner::from_pub(_window_adapter.window()).context();
+                let ctx = WindowInner::from_public_window(_window_adapter.window()).context();
                 self.long_press_timer.start_on(
                     ctx,
                     crate::timers::TimerMode::SingleShot,
@@ -1717,13 +1717,13 @@ impl Item for ContextMenu {
 impl ContextMenu {
     pub fn close(self: Pin<&Self>, window_adapter: &Rc<dyn WindowAdapter>, _: &ItemRc) {
         if let Some(id) = self.popup_id.take() {
-            WindowInner::from_pub(window_adapter.window()).close_popup(id);
+            WindowInner::from_public_window(window_adapter.window()).close_popup(id);
         }
     }
 
     pub fn is_open(self: Pin<&Self>, window_adapter: &Rc<dyn WindowAdapter>) -> bool {
         self.popup_id.get().is_some_and(|id| {
-            WindowInner::from_pub(window_adapter.window())
+            WindowInner::from_public_window(window_adapter.window())
                 .active_popups()
                 .iter()
                 .any(|p| p.popup_id == id)

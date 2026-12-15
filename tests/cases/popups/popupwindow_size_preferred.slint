@@ -53,7 +53,7 @@ export component TestCase {
 use slint::*;
 
 let instance = TestCase::new().unwrap();
-let inner = slint_testing::WindowInner::from_pub(&instance.window());
+let inner = slint_testing::WindowInner::from_public_window(&instance.window());
 
 instance.invoke_show_popup();
 
@@ -76,7 +76,7 @@ assert_eq!(instance.global::<Properties<'_>>().get_popup_height(), 80.);
 use slint::*;
 
 let instance = TestCase::new().unwrap();
-let inner = slint_testing::WindowInner::from_pub(&instance.window());
+let inner = slint_testing::WindowInner::from_public_window(&instance.window());
 slint_testing::access_testing_window(instance.window(), |w| w.use_native_popup(true));
 
 instance.invoke_show_popup();

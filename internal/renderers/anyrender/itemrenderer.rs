@@ -725,7 +725,7 @@ impl<'a, S: PaintScene> ItemRenderer for AnyrenderItemRenderer<'a, S> {
     }
 
     fn window(&self) -> &i_slint_core::window::WindowInner {
-        i_slint_core::window::WindowInner::from_pub(self.window)
+        i_slint_core::window::WindowInner::from_public_window(self.window)
     }
 
     fn as_any(&mut self) -> Option<&mut dyn std::any::Any> {

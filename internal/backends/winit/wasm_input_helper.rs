@@ -80,10 +80,11 @@ impl WasmInputHelper {
                 e.prevent_default();
                 let synthetic_clipboard_data = RefCell::new(text);
                 CURRENT_WASM_CLIPBOARD_DATA.set(&synthetic_clipboard_data, || {
-                    if let Some(focus_item) = WindowInner::from_pub(&window_adapter.window())
-                        .focus_item
-                        .borrow()
-                        .upgrade()
+                    if let Some(focus_item) =
+                        WindowInner::from_public_window(&window_adapter.window())
+                            .focus_item
+                            .borrow()
+                            .upgrade()
                     {
                         if let Some(text_input) =
                             focus_item.downcast::<i_slint_core::items::TextInput>()
@@ -102,10 +103,11 @@ impl WasmInputHelper {
 
                 let synthetic_clipboard_data = RefCell::new(String::default());
                 CURRENT_WASM_CLIPBOARD_DATA.set(&synthetic_clipboard_data, || {
-                    if let Some(focus_item) = WindowInner::from_pub(&window_adapter.window())
-                        .focus_item
-                        .borrow()
-                        .upgrade()
+                    if let Some(focus_item) =
+                        WindowInner::from_public_window(&window_adapter.window())
+                            .focus_item
+                            .borrow()
+                            .upgrade()
                     {
                         if let Some(text_input) =
                             focus_item.downcast::<i_slint_core::items::TextInput>()
@@ -124,8 +126,10 @@ impl WasmInputHelper {
         h.add_event_listener("cut", move |e: web_sys::ClipboardEvent| {
             if let Some(window_adapter) = win.upgrade() {
                 e.prevent_default();
-                if let Some(focus_item) =
-                    WindowInner::from_pub(&window_adapter.window()).focus_item.borrow().upgrade()
+                if let Some(focus_item) = WindowInner::from_public_window(&window_adapter.window())
+                    .focus_item
+                    .borrow()
+                    .upgrade()
                 {
                     if let Some(text_input) =
                         focus_item.downcast::<i_slint_core::items::TextInput>()

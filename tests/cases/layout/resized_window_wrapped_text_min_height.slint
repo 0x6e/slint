@@ -55,7 +55,7 @@ export component TestCase inherits Window {
 use slint::private_unstable_api::re_exports::{ItemTreeRc, Orientation, WindowInner};
 let instance = TestCase::new().unwrap();
 let layout_info_v = || {
-    let component = WindowInner::from_pub(instance.window()).component();
+    let component = WindowInner::from_public_window(instance.window()).component();
     ItemTreeRc::borrow_pin(&component).as_ref().layout_info(Orientation::Vertical)
 };
 instance.show().unwrap();

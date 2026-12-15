@@ -28,7 +28,7 @@ pub fn send_mouse_click<
     crate::testing_backend::send_mouse_click(
         x,
         y,
-        &WindowInner::from_pub(component.window()).window_adapter(),
+        &WindowInner::from_public_window(component.window()).window_adapter(),
     );
 }
 
@@ -42,7 +42,7 @@ pub fn send_keyboard_string_sequence<
 ) {
     crate::testing_backend::send_keyboard_string_sequence(
         &SharedString::from(sequence),
-        &WindowInner::from_pub(component.window()).window_adapter(),
+        &WindowInner::from_public_window(component.window()).window_adapter(),
     );
 }
 
@@ -92,7 +92,7 @@ pub fn send_keyboard_key_text<
     crate::testing_backend::send_keyboard_key_text(
         text,
         pressed,
-        &WindowInner::from_pub(component.window()).window_adapter(),
+        &WindowInner::from_public_window(component.window()).window_adapter(),
     )
 }
 
@@ -128,7 +128,7 @@ pub fn set_locale<
     component: &Component,
     locale: &str,
 ) {
-    let inner = WindowInner::from_pub(component.window());
+    let inner = WindowInner::from_public_window(component.window());
     inner.context().set_locale(locale);
 }
 
@@ -186,7 +186,7 @@ pub fn access_testing_window<R>(
     window: &i_slint_core::api::Window,
     callback: impl FnOnce(&TestingWindow) -> R,
 ) -> R {
-    i_slint_core::window::WindowInner::from_pub(window)
+    i_slint_core::window::WindowInner::from_public_window(window)
         .window_adapter()
         .internal(i_slint_core::InternalToken)
         .and_then(|wa| (wa as &dyn core::any::Any).downcast_ref::<TestingWindow>())
@@ -227,7 +227,7 @@ impl std::error::Error for ChildWindowPopupError {}
 pub fn native_popup_windows(
     window: &i_slint_core::api::Window,
 ) -> Result<Vec<i_slint_core::window::WindowAdapterRc>, ChildWindowPopupError> {
-    let adapters = WindowInner::from_pub(window)
+    let adapters = WindowInner::from_public_window(window)
         .active_popups()
         .iter()
         .map(|popup| match &popup.location {

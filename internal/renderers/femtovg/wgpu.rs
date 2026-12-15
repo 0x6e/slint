@@ -717,7 +717,9 @@ impl FemtoVGWGPURendererExt for FemtoVGWGPURenderer {
         let window_adapter = self.0.window_adapter()?;
         let window = window_adapter.window();
         Ok(self.0.can_draw(window.size())
-            && i_slint_core::window::WindowInner::from_pub(window).try_component().is_some())
+            && i_slint_core::window::WindowInner::from_public_window(window)
+                .try_component()
+                .is_some())
     }
 }
 

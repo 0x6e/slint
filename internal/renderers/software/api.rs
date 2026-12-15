@@ -385,7 +385,7 @@ impl SoftwareRenderer {
         else {
             return Default::default();
         };
-        let window_inner = WindowInner::from_pub(window.window());
+        let window_inner = WindowInner::from_public_window(window.window());
         let component_rc = window_inner.component();
         let component = i_slint_core::item_tree::ItemTreeRc::borrow_pin(&component_rc);
         if let Some(window_item) = i_slint_core::items::ItemRef::downcast_pin::<

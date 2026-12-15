@@ -406,7 +406,7 @@ impl AccessKitTree {
             .upgrade()
             .filter(|_| self.host.window_has_focus())
             .and_then(|window_adapter| {
-                let window_inner = WindowInner::from_pub(window_adapter.window());
+                let window_inner = WindowInner::from_public_window(window_adapter.window());
                 window_inner
                     .focus_item
                     .borrow()
@@ -638,7 +638,7 @@ impl AccessKitTree {
             return self.empty_update();
         };
         let window = window_adapter.window();
-        let window_inner = crate::window::WindowInner::from_pub(window);
+        let window_inner = crate::window::WindowInner::from_public_window(window);
         window_inner.ensure_tree_instantiated();
 
         let Some(component) = window_inner.try_component() else {
@@ -994,7 +994,11 @@ impl DeferredAccessKitAction {
         match self {
             DeferredAccessKitAction::SetFocus(item) => {
                 // pretend this event was caused by a mouse for compatibility purposes
-                WindowInner::from_pub(window).set_focus_item(item, true, FocusReason::PointerClick);
+                WindowInner::from_public_window(window).set_focus_item(
+                    item,
+                    true,
+                    FocusReason::PointerClick,
+                );
             }
             DeferredAccessKitAction::InvokeAccessibleAction(item, accessibility_action) => {
                 item.accessible_action(accessibility_action);

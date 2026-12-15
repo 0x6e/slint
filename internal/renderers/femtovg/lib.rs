@@ -195,7 +195,7 @@ impl<B: GraphicsBackend> FemtoVGRenderer<B> {
             return Ok(DrawOutcome::Success);
         }
 
-        let window_inner = WindowInner::from_pub(window);
+        let window_inner = WindowInner::from_public_window(window);
         let scale = window_inner.scale_factor().ceil();
 
         window_inner

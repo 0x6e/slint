@@ -53,7 +53,7 @@ assert_eq!(instance.get_init_count(), 1);
 use slint::{platform::WindowEvent, LogicalPosition};
 
 let instance = TestCase::new().unwrap();
-let inner =  slint_testing::WindowInner::from_pub(&instance.window());
+let inner =  slint_testing::WindowInner::from_public_window(&instance.window());
 
 // Position for hovering the button
 let button_pos = LogicalPosition::new(80.0, 58.0);

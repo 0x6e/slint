@@ -785,7 +785,7 @@ impl SkiaRenderer {
         skia_canvas.rotate(rotation_angle_degrees, None);
         skia_canvas.translate(translation);
 
-        let window_inner = WindowInner::from_pub(window);
+        let window_inner = WindowInner::from_public_window(window);
 
         let dirty_region = window_inner
             .draw_contents(|components, post_render| {
@@ -824,7 +824,7 @@ impl SkiaRenderer {
         components: &[(ItemTreeWeak, LogicalPoint)],
         post_render: &dyn Fn(&mut dyn ItemRenderer),
     ) -> Result<Option<DirtyRegion>, PlatformError> {
-        let window_inner = WindowInner::from_pub(window);
+        let window_inner = WindowInner::from_public_window(window);
         let window_adapter = window_inner.window_adapter();
 
         self.image_cache.clear_cache_if_scale_factor_changed(window);

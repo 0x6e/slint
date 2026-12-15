@@ -101,7 +101,7 @@ use slint_testing::ElementHandle;
 use i_slint_core::item_tree::ItemRc;
 use std::ops::ControlFlow;
 let instance = TestCase::new().unwrap();
-let root = ItemRc::new_root(i_slint_core::window::WindowInner::from_pub(instance.window()).component());
+let root = ItemRc::new_root(i_slint_core::window::WindowInner::from_public_window(instance.window()).component());
 let find_item = |parent: &ItemRc, id: &str| {
     parent.visit_descendants(|item| {
         let matched = (0..item.element_count().unwrap_or(0))

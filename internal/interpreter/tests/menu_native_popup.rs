@@ -11,7 +11,7 @@ use slint_interpreter::{ComponentHandle, Value};
 use std::rc::Rc;
 
 fn popup_windows(window: &i_slint_core::api::Window) -> Vec<Rc<dyn WindowAdapter>> {
-    WindowInner::from_pub(window)
+    WindowInner::from_public_window(window)
         .active_popups()
         .iter()
         .map(|p| match &p.location {
@@ -64,8 +64,8 @@ fn context_menu_is_native_popup() {
     key(menu.window(), Key::UpArrow);
     key(menu.window(), Key::RightArrow);
     let [sub_menu] = &popup_windows(menu.window())[..] else { panic!("one sub-menu") };
-    let parent =
-        i_slint_core::window::WindowInner::from_pub(sub_menu.window()).parent_window_adapter();
+    let parent = i_slint_core::window::WindowInner::from_public_window(sub_menu.window())
+        .parent_window_adapter();
     assert!(parent.is_some_and(|p| Rc::ptr_eq(&p, menu)), "the menu is the sub-menu's parent");
 
     // Escape closes only the sub-menu.

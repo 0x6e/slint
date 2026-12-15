@@ -1262,7 +1262,8 @@ mod tests {
         }
 
         let app = App::new().unwrap();
-        let adapter = i_slint_core::window::WindowInner::from_pub(app.window()).window_adapter();
+        let adapter =
+            i_slint_core::window::WindowInner::from_public_window(app.window()).window_adapter();
         let state = make_state();
         state.add_window(&adapter);
 
@@ -1309,7 +1310,8 @@ mod tests {
         }
 
         let app = App::new().unwrap();
-        let adapter = i_slint_core::window::WindowInner::from_pub(app.window()).window_adapter();
+        let adapter =
+            i_slint_core::window::WindowInner::from_public_window(app.window()).window_adapter();
         let state = make_state();
         state.add_window(&adapter);
         let window_handle = index_to_handle(state.window_handles()[0]);
@@ -1379,7 +1381,8 @@ mod tests {
         }
 
         let app = App::new().unwrap();
-        let adapter = i_slint_core::window::WindowInner::from_pub(app.window()).window_adapter();
+        let adapter =
+            i_slint_core::window::WindowInner::from_public_window(app.window()).window_adapter();
         let state = make_state();
         state.add_window(&adapter);
         let window_handle = index_to_handle(state.window_handles()[0]);
@@ -1490,7 +1493,8 @@ mod tests {
         }
 
         let app = App::new().unwrap();
-        let adapter = i_slint_core::window::WindowInner::from_pub(app.window()).window_adapter();
+        let adapter =
+            i_slint_core::window::WindowInner::from_public_window(app.window()).window_adapter();
         let state = make_state();
         state.add_window(&adapter);
         let window = serde_json::to_value(index_to_handle(state.window_handles()[0])).unwrap();

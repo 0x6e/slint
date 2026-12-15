@@ -442,7 +442,7 @@ cpp! {{
                 return {};
             auto preferred_size = rust!(Slint_sizeHint [rust_window: *const QtWindow as "void*"] -> qttypes::QSize as "QSize" {
                 let rust_window = unsafe { QtWindow::from_widget(rust_window) };
-                let window_inner = WindowInner::from_pub(&rust_window.window);
+                let window_inner = WindowInner::from_public_window(&rust_window.window);
                 let component_rc = window_inner.component();
                 let component = ItemTreeRc::borrow_pin(&component_rc);
                 let layout_info_h = component.as_ref().layout_info(Orientation::Horizontal);
@@ -1304,7 +1304,7 @@ impl ItemRenderer for QtItemRenderer<'_> {
     }
 
     fn window(&self) -> &i_slint_core::window::WindowInner {
-        i_slint_core::window::WindowInner::from_pub(self.window)
+        i_slint_core::window::WindowInner::from_public_window(self.window)
     }
 
     fn as_any(&mut self) -> Option<&mut dyn std::any::Any> {
@@ -2407,7 +2407,7 @@ impl QtWindow {
     }
 
     fn paint_event(&self, painter: QPainterPtr) {
-        let runtime_window = WindowInner::from_pub(&self.window);
+        let runtime_window = WindowInner::from_public_window(&self.window);
         let window_adapter = runtime_window.window_adapter();
         runtime_window.draw_contents(|components, post_render| {
             i_slint_core::animations::update_animations(i_slint_core::animations::Instant::now(
@@ -2471,7 +2471,7 @@ impl QtWindow {
     /// A drag left the window: tear down the hover state like a pointer exit,
     /// but off the `dispatch_event` path, so that it isn't observed as the pointer leaving the window.
     fn drag_leave_event(&self) {
-        WindowInner::from_pub(&self.window).process_drag_event(BackendDragEvent::Leave);
+        WindowInner::from_public_window(&self.window).process_drag_event(BackendDragEvent::Leave);
         timer_event();
     }
 
@@ -2521,14 +2521,14 @@ impl QtWindow {
         } else {
             BackendDragEvent::Move { event: drop_event, allowed: allowed_actions }
         };
-        let chosen = WindowInner::from_pub(&self.window).process_drag_event(drag_event);
+        let chosen = WindowInner::from_public_window(&self.window).process_drag_event(drag_event);
         timer_event();
         chosen.map(slint_drag_action_to_qt).unwrap_or(key_generated::Qt_DropAction_IgnoreAction)
     }
 
     fn key_event(&self, key: i32, text: qttypes::QString, released: bool, repeat: bool) {
         i_slint_core::animations::update_animations(i_slint_core::animations::Instant::now(
-            WindowInner::from_pub(&self.window).context(),
+            WindowInner::from_public_window(&self.window).context(),
         ));
         let text: String = text.into();
 
@@ -2591,7 +2591,7 @@ impl WindowAdapter for QtWindow {
     }
 
     fn set_visible(&self, visible: bool) -> Result<(), PlatformError> {
-        if let Some(xdg_app_id) = WindowInner::from_pub(&self.window)
+        if let Some(xdg_app_id) = WindowInner::from_public_window(&self.window)
             .xdg_app_id()
             .map(|s| qttypes::QString::from(s.as_str()))
         {
@@ -2704,7 +2704,9 @@ impl WindowAdapter for QtWindow {
     fn update_window_properties(&self, properties: i_slint_core::window::WindowProperties<'_>) {
         let widget_ptr = self.widget_ptr();
         let title: qttypes::QString = properties.title().as_str().into();
-        let Some(window_item) = WindowInner::from_pub(&self.window).window_item() else { return };
+        let Some(window_item) = WindowInner::from_public_window(&self.window).window_item() else {
+            return;
+        };
         let window_item = window_item.as_pin_ref();
         let no_frame = window_item.no_frame();
         let always_on_top = window_item.always_on_top();
@@ -2930,7 +2932,7 @@ impl WindowAdapterInternal for QtWindow {
                     performed: u32 as "uint32_t"
                 ] {
                     let rust_window = unsafe { QtWindow::from_widget(rust_window) };
-                    WindowInner::from_pub(&rust_window.window)
+                    WindowInner::from_public_window(&rust_window.window)
                         .report_drag_finished(qt_drop_action_to_slint(performed));
                 });
             }, Qt::QueuedConnection);
@@ -3133,7 +3135,7 @@ impl i_slint_core::renderer::RendererSealed for QtWindow {
     }
 
     fn window_adapter(&self) -> Option<Rc<dyn WindowAdapter>> {
-        Some(WindowInner::from_pub(&self.window).window_adapter())
+        Some(WindowInner::from_public_window(&self.window).window_adapter())
     }
 
     fn take_snapshot(&self) -> Result<SharedPixelBuffer<Rgba8Pixel>, PlatformError> {

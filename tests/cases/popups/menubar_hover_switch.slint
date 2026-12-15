@@ -105,7 +105,7 @@ find("File").unwrap().mock_single_click(PointerEventButton::Left);
 assert!(find("New").is_some());
 assert!(
     matches!(
-        slint_testing::WindowInner::from_pub(instance.window()).active_popups()[0].location,
+        slint_testing::WindowInner::from_public_window(instance.window()).active_popups()[0].location,
         slint_testing::PopupWindowLocation::TopLevel(_)
     ),
     "the menu is a native popup window"

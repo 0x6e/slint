@@ -120,14 +120,15 @@ pub(crate) fn show_popup_window(ctx: &mut EvalContext, arguments: &[Expression])
         _ => Box::new(|_| {}),
     };
     let popup_dyn = VRc::into_dyn(popup_vrc.clone());
-    let popup_id = i_slint_core::window::WindowInner::from_pub(adapter.window()).show_popup(
-        &popup_dyn,
-        access_position,
-        close_policy,
-        &parent_item_rc,
-        window_kind(),
-        is_open_setter,
-    );
+    let popup_id = i_slint_core::window::WindowInner::from_public_window(adapter.window())
+        .show_popup(
+            &popup_dyn,
+            access_position,
+            close_policy,
+            &parent_item_rc,
+            window_kind(),
+            is_open_setter,
+        );
     // Remember the id so `close_popup_window` can find it by popup index.
     if let Some(slot) = owner.popup_ids.get(*popup_index as usize) {
         slot.set(Some(popup_id));
@@ -161,7 +162,7 @@ pub(crate) fn close_popup_window(ctx: &mut EvalContext, arguments: &[Expression]
         && let Some(root_inst) = owner.root.get().and_then(|w| w.upgrade())
         && let Some(adapter) = root_inst.window_adapter_or_default()
     {
-        i_slint_core::window::WindowInner::from_pub(adapter.window()).close_popup(id);
+        i_slint_core::window::WindowInner::from_public_window(adapter.window()).close_popup(id);
     }
     Value::Void
 }
@@ -204,7 +205,7 @@ pub(crate) fn setup_menubar(ctx: &mut EvalContext, arguments: &[Expression]) -> 
         ));
 
     let Some(adapter) = find_window_adapter(ctx) else { return Value::Void };
-    let window_inner = i_slint_core::window::WindowInner::from_pub(adapter.window());
+    let window_inner = i_slint_core::window::WindowInner::from_public_window(adapter.window());
     let menubar = VRc::into_dyn(VRc::clone(&menu_item_tree));
     window_inner.setup_menubar_shortcuts(VRc::clone(&menubar));
 
@@ -281,8 +282,9 @@ fn set_own_window_adapter(
     parent: &i_slint_core::window::WindowAdapterRc,
     kind: i_slint_core::window::WindowKind,
 ) {
-    if let Some(child_adapter) = i_slint_core::window::WindowInner::from_pub(parent.window())
-        .create_child_window_adapter(kind)
+    if let Some(child_adapter) =
+        i_slint_core::window::WindowInner::from_public_window(parent.window())
+            .create_child_window_adapter(kind)
     {
         let _ = popup_vrc.window_adapter.set(child_adapter);
     }
@@ -352,11 +354,13 @@ pub(crate) fn show_popup_menu(ctx: &mut EvalContext, arguments: &[Expression]) -
 
         // Prefer the platform's native context menu; fall back to the
         // Slint-rendered popup below when the backend doesn't provide one.
-        if i_slint_core::window::WindowInner::from_pub(adapter.window()).show_native_popup_menu(
-            VRc::into_dyn(VRc::clone(&menu_item_tree)),
-            position,
-            &context_item_rc,
-        ) {
+        if i_slint_core::window::WindowInner::from_public_window(adapter.window())
+            .show_native_popup_menu(
+                VRc::into_dyn(VRc::clone(&menu_item_tree)),
+                position,
+                &context_item_rc,
+            )
+        {
             return Value::Void;
         }
 
@@ -429,13 +433,14 @@ pub(crate) fn show_popup_menu(ctx: &mut EvalContext, arguments: &[Expression]) -
     let adapter_for_close = adapter.clone();
     wire_popup_menu_cb(&popup_ctx, &popup_menu.close, move |_args| {
         if let Some(id) = id_cell_for_close.take() {
-            i_slint_core::window::WindowInner::from_pub(adapter_for_close.window()).close_popup(id);
+            i_slint_core::window::WindowInner::from_public_window(adapter_for_close.window())
+                .close_popup(id);
         }
         Value::Void
     });
 
     let popup_dyn = VRc::into_dyn(popup_vrc.clone());
-    let window_inner = i_slint_core::window::WindowInner::from_pub(adapter.window());
+    let window_inner = i_slint_core::window::WindowInner::from_public_window(adapter.window());
     let popup_id = window_inner.show_popup(
         &popup_dyn,
         Box::new(move || position),

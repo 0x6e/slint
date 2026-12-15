@@ -44,7 +44,7 @@ export component TestCase inherits Window {
 /*
 ```rust
 let instance = TestCase::new().unwrap();
-let inner =  slint_testing::WindowInner::from_pub(&instance.window());
+let inner =  slint_testing::WindowInner::from_public_window(&instance.window());
 instance.window().set_size(slint::PhysicalSize::new(500, 500));
 
 slint_testing::mock_elapsed_time(50000);

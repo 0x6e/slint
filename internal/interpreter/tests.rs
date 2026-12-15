@@ -54,7 +54,7 @@ fn reuse_window() {
             Value::from(SharedString::from("foo"))
         );
         let attached_item_tree =
-            i_slint_core::window::WindowInner::from_pub(instance.window()).component();
+            i_slint_core::window::WindowInner::from_public_window(instance.window()).component();
         let detached = definition
             .create_detached_with_existing_window(instance.window(), i_slint_core::InternalToken)
             .unwrap();
@@ -65,7 +65,7 @@ fn reuse_window() {
         let _ = detached.window();
         assert!(i_slint_core::item_tree::ItemTreeRc::ptr_eq(
             &attached_item_tree,
-            &i_slint_core::window::WindowInner::from_pub(instance.window()).component(),
+            &i_slint_core::window::WindowInner::from_public_window(instance.window()).component(),
         ));
         instance
     };
@@ -883,7 +883,7 @@ fn text_runs_belong_to_the_nearest_accessible_item() {
     let instance = result.component("App").unwrap().create().unwrap();
     instance.show().unwrap();
 
-    let root = ItemRc::new_root(WindowInner::from_pub(instance.window()).component());
+    let root = ItemRc::new_root(WindowInner::from_public_window(instance.window()).component());
     let labeled = |label: &str| {
         accessible_descendents(&root)
             .find(|item| {
@@ -1282,7 +1282,8 @@ export component App inherits Window { Label { font-family: "01 Digitall"; } }
     );
 
     let instance = result.component("App").unwrap().create().unwrap();
-    let context = i_slint_core::window::WindowInner::from_pub(instance.window()).context();
+    let context =
+        i_slint_core::window::WindowInner::from_public_window(instance.window()).context();
     assert!(
         context
             .font_context()

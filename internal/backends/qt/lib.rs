@@ -494,7 +494,7 @@ pub trait QtWidgetAccessor {
 #[cfg(not(no_qt))]
 impl QtWidgetAccessor for i_slint_core::api::Window {
     fn qt_widget_ptr(&self) -> Option<std::ptr::NonNull<()>> {
-        i_slint_core::window::WindowInner::from_pub(self)
+        i_slint_core::window::WindowInner::from_public_window(self)
             .window_adapter()
             .internal(i_slint_core::InternalToken)
             .and_then(|wa| (wa as &dyn core::any::Any).downcast_ref::<qt_window::QtWindow>())

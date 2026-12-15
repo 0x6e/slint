@@ -179,7 +179,7 @@ fn with_text_layout<R>(
     window: &crate::api::Window,
     f: impl FnOnce(&Layout) -> R,
 ) -> Option<R> {
-    let ctx = crate::window::WindowInner::from_pub(window).try_context()?;
+    let ctx = crate::window::WindowInner::from_public_window(window).try_context()?;
     let font_context = ctx.font_context();
 
     let text_wrap = layout_builder.text_wrap;

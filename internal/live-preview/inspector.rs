@@ -36,18 +36,18 @@ impl InspectorOverlay {
             .create_detached_with_existing_window(window, InternalToken)
             .map_err(|error| anyhow::anyhow!("Cannot create inspector overlay: {error}"))?;
         let item_tree = component.as_item_tree(InternalToken);
-        let window_adapter = WindowInner::from_pub(window).window_adapter();
+        let window_adapter = WindowInner::from_public_window(window).window_adapter();
         Ok(Self { component, item_tree, window_adapter })
     }
 
     pub fn attach(&self) -> anyhow::Result<()> {
-        WindowInner::from_pub(self.window_adapter.window())
+        WindowInner::from_public_window(self.window_adapter.window())
             .add_overlay(&self.item_tree)
             .map_err(|error| anyhow::anyhow!("Cannot show inspector overlay: {error}"))
     }
 
     pub fn detach(&self) {
-        WindowInner::from_pub(self.window_adapter.window()).clear_overlays();
+        WindowInner::from_public_window(self.window_adapter.window()).clear_overlays();
     }
 
     pub fn update(

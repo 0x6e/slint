@@ -39,7 +39,7 @@ define_class!(
                 // The window is gone, so there is nothing for this display link to drive.
                 return;
             };
-            corelib::window::WindowInner::from_pub(adapter.window())
+            corelib::window::WindowInner::from_public_window(adapter.window())
                 .context()
                 .update_timers_and_animations();
             if !self.ivars().idle.get() || adapter.pending_redraw() {

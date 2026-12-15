@@ -255,7 +255,7 @@ impl<W: SlintWindowRenderer> AnyrenderSlintRenderer<W> {
             return Ok(DrawOutcome::Skipped);
         }
 
-        let window_inner = WindowInner::from_pub(window);
+        let window_inner = WindowInner::from_public_window(window);
 
         if let Some((width, height)) = self.pending_size.take() {
             self.window_renderer.borrow_mut().slint_set_size(width, height)?;
@@ -435,7 +435,7 @@ impl<W: SlintWindowRenderer> RendererSealed for AnyrenderSlintRenderer<W> {
         if window_size.width == 0 || window_size.height == 0 {
             return Err("window has zero size".to_string().into());
         }
-        let window_inner = WindowInner::from_pub(window);
+        let window_inner = WindowInner::from_public_window(window);
         let base_color = window_background_color(window_inner);
         let mut window_renderer = self
             .window_renderer

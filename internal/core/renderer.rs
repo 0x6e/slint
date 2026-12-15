@@ -397,7 +397,7 @@ pub trait RendererSealed {
     #[cfg(feature = "shared-parley")]
     fn slint_context(&self) -> Option<crate::SlintContext> {
         self.window_adapter()
-            .map(|wa| crate::window::WindowInner::from_pub(wa.window()).context().clone())
+            .map(|wa| crate::window::WindowInner::from_public_window(wa.window()).context().clone())
     }
 
     fn resize(&self, _size: crate::api::PhysicalSize) -> Result<(), PlatformError> {

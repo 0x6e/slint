@@ -191,7 +191,7 @@ fn generate_public_component(
                 #compiler_factory
                 let instance = sp::live_preview::LiveReloadingComponent::new(compiler_factory, #main_file.into(), Some(#component_name.into()))?;
                 instance.borrow_mut().set_error_hook(|error| ::std::eprintln!("Warning: Live preview: {error}"));
-                let window_adapter = sp::WindowInner::from_pub(slint::ComponentHandle::window(instance.borrow().instance())).window_adapter();
+                let window_adapter = sp::WindowInner::from_public_window(slint::ComponentHandle::window(instance.borrow().instance())).window_adapter();
                 sp::Ok(Self(instance, window_adapter))
             }
 
@@ -200,7 +200,7 @@ fn generate_public_component(
                 #compiler_factory
                 let instance = sp::live_preview::LiveReloadingComponent::new_with_context(compiler_factory, #main_file.into(), Some(#component_name.into()), ctx)?;
                 instance.borrow_mut().set_error_hook(|error| ::std::eprintln!("Warning: Live preview: {error}"));
-                let window_adapter = sp::WindowInner::from_pub(slint::ComponentHandle::window(instance.borrow().instance())).window_adapter();
+                let window_adapter = sp::WindowInner::from_public_window(slint::ComponentHandle::window(instance.borrow().instance())).window_adapter();
                 sp::Ok(Self(instance, window_adapter))
             }
 
@@ -212,7 +212,7 @@ fn generate_public_component(
 
             fn upgrade_from_weak_inner(inner: &Self::WeakInner) -> sp::Option<Self> {
                 let rc = inner.upgrade()?;
-                let window_adapter = sp::WindowInner::from_pub(slint::ComponentHandle::window(rc.borrow().instance())).window_adapter();
+                let window_adapter = sp::WindowInner::from_public_window(slint::ComponentHandle::window(rc.borrow().instance())).window_adapter();
                 sp::Some(Self(rc, window_adapter))
             }
         }

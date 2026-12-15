@@ -116,7 +116,7 @@ impl Fixture {
         assert!(!result.has_errors(), "{:?}", result.diagnostics().collect::<Vec<_>>());
         let instance = result.component("TestCase").unwrap().create().unwrap();
         instance.show().unwrap();
-        let adapter = WindowInner::from_pub(instance.window()).window_adapter();
+        let adapter = WindowInner::from_public_window(instance.window()).window_adapter();
         let host = Rc::new(TestHost::default());
         let tree = AccessKitTree::new(Rc::downgrade(&adapter), host.clone());
         Self { instance, _adapter: adapter, host, tree }

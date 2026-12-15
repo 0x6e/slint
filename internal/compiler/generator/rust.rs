@@ -498,7 +498,7 @@ fn generate_public_component(
             )),
             Some(quote!(
                 let window = sp::unwrap(inner.globals.get()).window_adapter_ref()?;
-                sp::WindowInner::from_pub(window.window()).ensure_tree_instantiated();
+                sp::WindowInner::from_public_window(window.window()).ensure_tree_instantiated();
             )),
         ),
         llr::TopLevelComponentType::SystemTrayIcon => (None, None),
@@ -524,7 +524,7 @@ fn generate_public_component(
             #[cfg(#new_with_existing_window_enabled)]
             pub fn new_with_existing_window(window: &slint::Window) -> ::core::result::Result<Self, slint::PlatformError> {
                 slint::private_unstable_api::ensure_context()?;
-                let inner = #inner_component_id::new(sp::WindowInner::from_pub(window).context().clone())?;
+                let inner = #inner_component_id::new(sp::WindowInner::from_public_window(window).context().clone())?;
                 sp::unwrap(inner.globals.get()).create_window_from_existing(window)?;
                 #init_bundle_translations
                 #inner_component_id::user_init(sp::VRc::map(inner.clone(), |x| x));
@@ -563,7 +563,7 @@ fn generate_public_component(
 
                         fn run(&self) -> ::core::result::Result<(), slint::PlatformError> {
                             self.show()?;
-                            sp::WindowInner::from_pub(self.window()).context().run_event_loop()?;
+                            sp::WindowInner::from_public_window(self.window()).context().run_event_loop()?;
                             self.hide()?;
                             ::core::result::Result::Ok(())
                         }
@@ -680,7 +680,7 @@ fn generate_shared_globals(
     let from_library_global_types =
         llr.globals.iter().filter(|g| g.from_library).map(global_inner_name).collect::<Vec<_>>();
     let apply_constant_scale_factor = compiler_config.const_scale_factor.map(|factor| {
-        quote!(sp::WindowInner::from_pub(adapter.window()).set_const_scale_factor(#factor);)
+        quote!(sp::WindowInner::from_public_window(adapter.window()).set_const_scale_factor(#factor);)
     });
 
     let library_global_vars = llr
@@ -729,9 +729,9 @@ fn generate_shared_globals(
         quote!(
             #[cfg(#new_with_existing_window_enabled)]
             fn create_window_from_existing(&self, window: &slint::Window) -> sp::Result<(), slint::PlatformError> {
-                let adapter = sp::WindowInner::from_pub(window).window_adapter();
+                let adapter = sp::WindowInner::from_public_window(window).window_adapter();
                 let root_rc = sp::unwrap(self.root_item_tree_weak.upgrade());
-                sp::WindowInner::from_pub(adapter.window()).set_component(&root_rc);
+                sp::WindowInner::from_public_window(adapter.window()).set_component(&root_rc);
                 #apply_constant_scale_factor
                 self.window_adapter.set(adapter).map_err(|_|()).expect("The window shouldn't be initialized before this call");
                 sp::Ok(())
@@ -804,7 +804,7 @@ fn generate_shared_globals(
                 self.window_adapter.get_or_try_init(|| {
                     let adapter = self.context.create_window_adapter()?;
                     let root_rc = sp::unwrap(self.root_item_tree_weak.upgrade());
-                    sp::WindowInner::from_pub(adapter.window()).set_component(&root_rc);
+                    sp::WindowInner::from_public_window(adapter.window()).set_component(&root_rc);
                     #apply_constant_scale_factor
                     ::core::result::Result::Ok(adapter)
                 })
@@ -4877,7 +4877,7 @@ fn compile_builtin_function_call(
                 let window_tokens = access_window_adapter_field(ctx);
                 item_owner(pr).then(|owner| {
                     let (_, focus_item) = native_item_from_owner(pr, ctx, &owner);
-                    quote!(sp::WindowInner::from_pub(#window_tokens.window()).set_focus_item(&#focus_item, true, sp::FocusReason::Programmatic))
+                    quote!(sp::WindowInner::from_public_window(#window_tokens.window()).set_focus_item(&#focus_item, true, sp::FocusReason::Programmatic))
                 })
             } else {
                 panic!("internal error: invalid args to SetFocusItem {arguments:?}")
@@ -4888,7 +4888,7 @@ fn compile_builtin_function_call(
                 let window_tokens = access_window_adapter_field(ctx);
                 item_owner(pr).then(|owner| {
                     let (_, focus_item) = native_item_from_owner(pr, ctx, &owner);
-                    quote!(sp::WindowInner::from_pub(#window_tokens.window()).set_focus_item(&#focus_item, false, sp::FocusReason::Programmatic))
+                    quote!(sp::WindowInner::from_public_window(#window_tokens.window()).set_focus_item(&#focus_item, false, sp::FocusReason::Programmatic))
                 })
             } else {
                 panic!("internal error: invalid args to ClearFocusItem {arguments:?}")
@@ -4977,7 +4977,7 @@ fn compile_builtin_function_call(
                         // Use the newly created window adapter if we are able to create one. Otherwise use the parent's one
                         let shared_global = sp::unwrap(#compo.globals.get());
                         let window_adapter = shared_global.window_adapter_impl();
-                        let window = sp::WindowInner::from_pub(window_adapter.window());
+                        let window = sp::WindowInner::from_public_window(window_adapter.window());
                         let globals = #globals_init;
 
                         let popup_instance = #popup_window_id::new(sp::unwrap(#compo.self_weak.get()).clone(), globals);
@@ -5040,7 +5040,7 @@ fn compile_builtin_function_call(
                 };
                 quote!(
                     if let Some((globals, current_id)) = #current_id_tokens {
-                        sp::WindowInner::from_pub(globals.window_adapter_impl().window()).close_popup(current_id);
+                        sp::WindowInner::from_public_window(globals.window_adapter_impl().window()).close_popup(current_id);
                     }
                 )
             } else {
@@ -5078,7 +5078,7 @@ fn compile_builtin_function_call(
 
             let close_popup = context_menu.clone().then(|context_menu| quote!{
                 if let Some(current_id) = #context_menu.popup_id.take() {
-                    sp::WindowInner::from_pub(#window_adapter_tokens.window()).close_popup(current_id);
+                    sp::WindowInner::from_public_window(#window_adapter_tokens.window()).close_popup(current_id);
                 }
             });
 
@@ -5090,7 +5090,7 @@ fn compile_builtin_function_call(
                 let slint_show = quote! {
                     #close_popup
                     let access_position = sp::Box::new(move || position);
-                    let id = sp::WindowInner::from_pub(window_adapter.window()).show_popup(
+                    let id = sp::WindowInner::from_public_window(window_adapter.window()).show_popup(
                         &sp::VRc::into_dyn(popup_instance.into()),
                         access_position,
                         sp::PopupClosePolicy::CloseOnClickOutside,
@@ -5103,7 +5103,7 @@ fn compile_builtin_function_call(
                 };
 
                 let menu_globals = popup_globals(
-                    &quote!(sp::WindowInner::from_pub(window_adapter.window())),
+                    &quote!(sp::WindowInner::from_public_window(window_adapter.window())),
                     &quote!(sp::WindowKind::Menu),
                 );
                 let common_init = quote! {
@@ -5151,7 +5151,7 @@ fn compile_builtin_function_call(
                             });
                         }
                         let context_menu_item_tree = sp::VRc::into_dyn(context_menu_item_tree);
-                        if !sp::WindowInner::from_pub(window_adapter.window()).show_native_popup_menu(context_menu_item_tree, position, &#context_menu_rc) {
+                        if !sp::WindowInner::from_public_window(window_adapter.window()).show_native_popup_menu(context_menu_item_tree, position, &#context_menu_rc) {
                             #slint_show
                         }
                     }}
@@ -5341,7 +5341,7 @@ fn compile_builtin_function_call(
         })(),
         BuiltinFunction::SupportsNativeMenuBar => (|| {
             let window_adapter_tokens = access_window_adapter_field(ctx);
-            quote!(sp::WindowInner::from_pub(#window_adapter_tokens.window()).supports_native_menu_bar())
+            quote!(sp::WindowInner::from_public_window(#window_adapter_tokens.window()).supports_native_menu_bar())
         })(),
         BuiltinFunction::SetupMenuBar => (|| {
             let window_adapter_tokens = access_window_adapter_field(ctx);
@@ -5392,9 +5392,9 @@ fn compile_builtin_function_call(
                 } else {
                     quote! {
                         let menu_item_tree = #menu_from_item_tree;
-                        if sp::WindowInner::from_pub(#window_adapter_tokens.window()).supports_native_menu_bar() {
+                        if sp::WindowInner::from_public_window(#window_adapter_tokens.window()).supports_native_menu_bar() {
                             let menu_item_tree_dyn = sp::VRc::into_dyn(sp::VRc::clone(&menu_item_tree));
-                            sp::WindowInner::from_pub(#window_adapter_tokens.window()).setup_menubar(menu_item_tree_dyn);
+                            sp::WindowInner::from_public_window(#window_adapter_tokens.window()).setup_menubar(menu_item_tree_dyn);
                         }
                     }
                 }
@@ -5423,7 +5423,7 @@ fn compile_builtin_function_call(
                         sp::VRc::borrow(&menu_item_tree_).activate(&entry.0);
                     });
                 }
-                sp::WindowInner::from_pub(#window_adapter_tokens.window())
+                sp::WindowInner::from_public_window(#window_adapter_tokens.window())
                     .setup_menubar_shortcuts(sp::VRc::into_dyn(menu_item_tree));
             })
         })(),
@@ -5483,11 +5483,11 @@ fn compile_builtin_function_call(
         }
         BuiltinFunction::TextInputFocused => (|| {
             let window_adapter_tokens = access_window_adapter_field(ctx);
-            quote!(sp::WindowInner::from_pub(#window_adapter_tokens.window()).text_input_focused())
+            quote!(sp::WindowInner::from_public_window(#window_adapter_tokens.window()).text_input_focused())
         })(),
         BuiltinFunction::SetTextInputFocused => (|| {
             let window_adapter_tokens = access_window_adapter_field(ctx);
-            quote!(sp::WindowInner::from_pub(#window_adapter_tokens.window()).set_text_input_focused(#(#a)*))
+            quote!(sp::WindowInner::from_public_window(#window_adapter_tokens.window()).set_text_input_focused(#(#a)*))
         })(),
         BuiltinFunction::Translate => (|| {
             let context = access_context(ctx);

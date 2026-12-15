@@ -658,7 +658,7 @@ mod tests {
         let placeholder = RemoteViewerWindow::new().unwrap();
         let (sender, mut events) = tokio::sync::mpsc::unbounded_channel();
         forward_close_request(placeholder.window(), sender);
-        assert!(!WindowInner::from_pub(placeholder.window()).request_close());
+        assert!(!WindowInner::from_public_window(placeholder.window()).request_close());
         assert!(matches!(events.try_recv(), Ok(Event::CloseRequested)));
 
         let compilation =
@@ -671,11 +671,11 @@ mod tests {
             .unwrap()
             .create_with_existing_window(placeholder.window())
             .unwrap();
-        assert!(!WindowInner::from_pub(instance.window()).request_close());
+        assert!(!WindowInner::from_public_window(instance.window()).request_close());
         assert!(matches!(events.try_recv(), Ok(Event::CloseRequested)));
 
         let restored = RemoteViewerWindow::new_with_existing_window(instance.window()).unwrap();
-        assert!(!WindowInner::from_pub(restored.window()).request_close());
+        assert!(!WindowInner::from_public_window(restored.window()).request_close());
         assert!(matches!(events.try_recv(), Ok(Event::CloseRequested)));
     }
 
@@ -733,7 +733,7 @@ mod tests {
         let preview_item_tree = preview.as_item_tree(i_slint_core::InternalToken);
         assert!(i_slint_core::item_tree::ItemTreeRc::ptr_eq(
             &preview_item_tree,
-            &WindowInner::from_pub(preview.window()).component(),
+            &WindowInner::from_public_window(preview.window()).component(),
         ));
 
         let mut pixels = vec![RgbPixel::default(); (WIDTH * HEIGHT) as usize];

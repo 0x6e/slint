@@ -98,7 +98,7 @@ fn inspector_combo_overlaps_selection_and_keeps_preview_clear() {
         slint::platform::update_timers_and_animations();
         assert!(!editor.get_focus_visible());
         let popup_position = {
-            let window = WindowInner::from_pub(editor.window());
+            let window = WindowInner::from_public_window(editor.window());
             let popups = window.active_popups();
             match popups.last().unwrap().location {
                 PopupWindowLocation::ChildWindow(position) => position,
