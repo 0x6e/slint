@@ -1468,7 +1468,7 @@ fn format_array(
         acc + len
     });
     // add , and 1-space len for each
-    // not really accurate, e.g., [1] should have len 1, but due to this
+    // not really accurate, for example [1] should have len 1, but due to this
     // it will be 3, but it doesn't matter
     let len = len + (2 * node.children().count());
     let is_large_array = len >= 80;

@@ -626,7 +626,7 @@ impl NativeModel {
     #[napi(catch_unwind)]
     pub fn set_row_data(&self, env: &Env, row: u32, data: Unknown<'_>) -> Result<()> {
         self.errors.call_from_js(|| {
-            // Some adapters (e.g. FilterModel/SortModel's row-mapping lookup)
+            // Some adapters (for example FilterModel/SortModel's row-mapping lookup)
             // index directly and panic on an out-of-range row, unlike the JS
             // `array[row]` this replaces, which just yields `undefined`.
             if row as usize >= self.inner.row_count() {

@@ -211,7 +211,7 @@ pub(crate) fn install_log_message_handler(env: &Env, ctx: &i_slint_core::SlintCo
     ctx.set_log_message_handler(Some(Box::new(move |message| {
         let arguments = message.message_arguments();
         // A handle scope is needed because a message can arrive outside of any JS frame,
-        // e.g. from a timer dispatched by the integrated event loop.
+        // for example from a timer dispatched by the integrated event loop.
         let result = env.run_in_scope(|| {
             match message.location() {
                 Some(l) => print_to_console(

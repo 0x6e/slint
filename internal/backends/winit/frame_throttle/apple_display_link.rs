@@ -44,7 +44,7 @@ define_class!(
                 .update_timers_and_animations();
             if !self.ivars().idle.get() || adapter.pending_redraw() {
                 // Call draw() directly rather than request_redraw(), because
-                // during modal tracking loops (e.g. context menus) winit's
+                // during modal tracking loops (for example context menus) winit's
                 // event loop is blocked and would never process RedrawRequested.
                 if let Err(e) = adapter.draw() {
                     i_slint_core::debug_log!("Error rendering during modal loop: {e}");

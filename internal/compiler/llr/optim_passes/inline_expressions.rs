@@ -244,7 +244,7 @@ fn inline_simple_expressions_in_expression(
             f.use_count.set(0);
             // count_property_use counts the body in the function's context; re-home the use
             // counts to the call site, where a reference can resolve to a parent-set binding
-            // (e.g. `height: 100%`) that is invisible in the function and so under-counted.
+            // (for example `height: 100%`) that is invisible in the function and so under-counted.
             adjust_use_count(&f.code.borrow(), &map.map_context(ctx), -1);
             // Take the body out so it isn't also inlined in place when
             // `for_each_expression` reaches it, which would double-count uses.

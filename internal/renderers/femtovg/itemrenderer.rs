@@ -765,7 +765,7 @@ impl<'a, R: femtovg::Renderer + TextureImporter> ItemRenderer for GLItemRenderer
                     // content looks blurry, as in a context menu opened at the fractional pointer
                     // position Wayland reports.
                     let aligned = Self::pixel_align_origin(canvas, layer_origin);
-                    // The layer_path can be bigger than the layer image (e.g. when the children occupy
+                    // The layer_path can be bigger than the layer image (for example when the children occupy
                     // a smaller region than the clip), so clip to avoid the image paint extending past
                     // the image bounds.
                     canvas.intersect_scissor(
@@ -1277,7 +1277,7 @@ impl<'a, R: femtovg::Renderer + TextureImporter> GLItemRenderer<'a, R> {
         }
     }
 
-    // In some cases (e.g. when rendering text), the canvas needs to be aligned to the pixel grid.
+    // In some cases (for example when rendering text), the canvas needs to be aligned to the pixel grid.
     // Otherwise, even with nearest-neighbor scaling, the glyphs can have strange artifacts, as
     // the nearest-neighbor algorithm is unstable if the pixel coordinate is at exactly 0.5px,
     // which is very noticeable with text.

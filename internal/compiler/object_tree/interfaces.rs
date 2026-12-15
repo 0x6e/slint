@@ -580,7 +580,7 @@ fn validate_interface_member_implementation(
     binding: &ImplementBinding,
 ) -> Option<InterfaceMemberDiagnostics> {
     if matches!(interface_member.property_type, Type::Invalid) {
-        // The interface's own declaration is invalid (e.g. an unknown property type). A diagnostic
+        // The interface's own declaration is invalid (for example an unknown property type). A diagnostic
         // was already emitted when the interface was parsed, so there is nothing meaningful to
         // validate here.
         return None;

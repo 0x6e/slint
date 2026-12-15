@@ -246,7 +246,7 @@ impl Document {
 
                     // Assume remote urls are valid, we need to load them at run-time (which we currently don't). For
                     // local paths we should try to verify the existence and let the developer know ASAP.
-                    // When the resource URL mapper is set (e.g. remote viewer), fonts are
+                    // When the resource URL mapper is set (for example remote viewer), fonts are
                     // delivered out-of-band; skip the local existence check.
                     if ignore_missing_font_files
                         || matches!(import_file_path, SourcePath::Url(_))

@@ -364,7 +364,7 @@ impl<Font: AbstractFont> TextParagraphLayout<'_, Font> {
 
                 // A line that only overflows vertically (it fits the width) keeps all its glyphs
                 // and gets the ellipsis *appended* after the last one rather than overwriting it,
-                // matching the parley path which renders e.g. "Line Two..." not "Line Tw...".
+                // matching the parley path which renders for example "Line Two..." not "Line Tw...".
                 let last_glyph = glyph_range.start + index == glyph_range.end - 1;
                 if elide_last_line
                     && last_glyph

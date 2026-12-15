@@ -543,7 +543,7 @@ cpp! {{
 
                     int phase = gesture_phase(pinch->state());
 
-                    // scaleFactor() is the per-step multiplier (e.g. 1.02 = 2% growth
+                    // scaleFactor() is the per-step multiplier (for example 1.02 = 2% growth
                     // since last event). totalScaleFactor() is the cumulative product.
                     // Subtract 1.0 to get an incremental delta matching winit semantics.
                     float scale_delta = pinch->scaleFactor() - 1.0f;

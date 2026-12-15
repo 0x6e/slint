@@ -903,7 +903,7 @@ fn schedule_host_language_rename_followup(
         return;
     };
     // No-op when the slint rename normalizes to the same identifier
-    // (e.g. `my-count` -> `my_count`): accessor names are unchanged so the
+    // (for example `my-count` -> `my_count`): accessor names are unchanged so the
     // scanner would only produce identical-text TextEdits.
     if i_slint_compiler::parser::normalize_identifier(new_name) == info.old_name {
         return;

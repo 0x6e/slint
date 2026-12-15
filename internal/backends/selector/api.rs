@@ -318,7 +318,7 @@ impl BackendSelector {
 
         // Fail fast when wgpu rendering was required but no GPU-backed adapter
         // is available for the requested backends. Otherwise the winit/linuxkms
-        // backends silently fall through to a non-wgpu renderer (e.g. the
+        // backends silently fall through to a non-wgpu renderer (for example the
         // standalone software renderer), and the failure surfaces much later
         // as an Unsupported error from set_rendering_notifier.
         #[cfg(feature = "unstable-wgpu-30")]

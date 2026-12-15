@@ -1199,7 +1199,7 @@ impl TypeLoader {
             }
         } else {
             // If a document is not in the TypeLoader, it may still have dependencies,
-            // as another document may have tried to import it, but it failed (e.g. the file didn't exist).
+            // as another document may have tried to import it, but it failed (for example the file didn't exist).
             // So still invalidate all dependencies, even if the file is not in the TypeLoader.
             // (Fallthrough)
         }
@@ -1399,7 +1399,7 @@ impl TypeLoader {
                 let doc_path = match doc_path {
                     Ok(doc_path) => doc_path,
                     Err(Some(doc_path)) => {
-                        // Even if the import failed (e.g. the file doesn't exist), we need to add it to the document imports so that
+                        // Even if the import failed (for example the file doesn't exist), we need to add it to the document imports so that
                         // the dependency graph is correct and we can retry loading the document if the imported file changes or is created.
                         import.resolved = Some(doc_path);
                         imports.push(import);
@@ -2402,7 +2402,7 @@ fn get_native_style(all_loaded_files: &mut std::collections::BTreeSet<SourcePath
 fn is_not_found(error: &std::io::Error) -> bool {
     matches!(
         error.kind(),
-        // A path that can't name a file (e.g. one with a character
+        // A path that can't name a file (for example one with a character
         // Windows forbids) can't be found either, so report it the
         // same way rather than leaking the raw OS error.
         ErrorKind::NotFound | ErrorKind::NotADirectory | ErrorKind::InvalidFilename

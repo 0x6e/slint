@@ -1140,7 +1140,7 @@ impl i_slint_core::model::RepeatedItemTree for Instance {
         // `Instance::new_repeated`: by the time `init` runs,
         // `Repeater::ensure_updated` has released its `RefCell` borrow, so
         // a binding evaluated here can walk back through the same repeater
-        // (e.g. an `init` callback that reads a layout property).
+        // (for example an `init` callback that reads a layout property).
         if let Some(weak) = self.self_weak.get()
             && let Some(vrc) = weak.upgrade()
         {

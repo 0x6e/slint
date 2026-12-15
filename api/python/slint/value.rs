@@ -340,7 +340,7 @@ impl TypeCollection {
     ) -> Result<Py<PyAny>, PyErr> {
         let key = ident(enum_name);
         // `enum_value` is the kebab-case string from the Slint runtime
-        // (e.g. `"radio-button"`); look up the member via `cls(value)` since
+        // (for example `"radio-button"`); look up the member via `cls(value)` since
         // kebab-case strings aren't valid Python attribute names.
         if let Some(cls) = self.enum_classes.get(key.as_str()) {
             cls.bind(py).call1((enum_value,)).map(|v| v.unbind())
@@ -488,7 +488,7 @@ impl TypeCollection {
             })
             .or_else(|_| {
                 // Try NamedTuple conversion first, then fall back to direct PyDict cast.
-                // NamedTuples (e.g. StandardListViewItem) are tuple subclasses registered
+                // NamedTuples (for example StandardListViewItem) are tuple subclasses registered
                 // as `typing.NamedTuple` in language.rs. We guard with an isinstance(ob, tuple)
                 // check to avoid false positives from unrelated types that also have `_asdict`.
                 let dict = if ob.is_instance_of::<pyo3::types::PyTuple>()

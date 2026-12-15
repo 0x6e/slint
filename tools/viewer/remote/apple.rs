@@ -49,7 +49,7 @@ pub(super) async fn announce_mdns(connection: &Connection) -> Option<zeroconf::M
         );
         // Deliberately don't set a name: with a NULL/empty instance name Bonjour
         // substitutes the system default service name, which is the user-assigned
-        // device name (e.g. "Simon's iPhone" on iOS, the computer name on macOS).
+        // device name (for example "Simon's iPhone" on iOS, the computer name on macOS).
         // This is the friendly name we want to show in the editor.
         let mut txt = zeroconf::TxtRecord::new();
         txt.insert(

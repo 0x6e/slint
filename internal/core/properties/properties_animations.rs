@@ -231,7 +231,7 @@ impl<T: InterpolatedPropertyValue + Clone> PropertyValueAnimationData<T> {
                         if has_more_iterations && time_progress >= duration_ms {
                             // Bounce into the next iteration at `duration` rather than waiting to
                             // settle. Velocity always carries over; position only carries over on
-                            // a direction flip (e.g. `alternate`), to stay continuous instead of
+                            // a direction flip (for example `alternate`), to stay continuous instead of
                             // snapping. Otherwise it resets to the start, like a repeating easing
                             // curve.
                             let duration_secs = duration_ms as f32 / 1000.0;
@@ -568,7 +568,7 @@ impl InterpolatedPropertyValue for f32 {
             }
         };
         // Keep the value inside a single turn so that the animation ends on a normalized
-        // angle (e.g. 350° → 10° with `Increasing` ends at 10°, not 370°).
+        // angle (for example 350° → 10° with `Increasing` ends at 10°, not 370°).
         num_traits::Euclid::rem_euclid(&(self + t * diff), &FULL_ROTATION)
     }
 }

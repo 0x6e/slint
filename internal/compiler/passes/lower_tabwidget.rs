@@ -45,7 +45,7 @@ pub async fn lower_tabwidget(
     }
 
     // If an element's base is itself a collected TabWidget that already has its own Tab
-    // children (e.g. `component Xyz inherits TabWidget { Tab { ... } }`), it's just
+    // children (for example `component Xyz inherits TabWidget { Tab { ... } }`), it's just
     // instantiating Xyz rather than defining new Tabs, so skip lowering it here. Lowering it
     // too would overwrite its base_type and lose the Tabs already lowered on Xyz (issue
     // #8394); leaving it alone lets inlining pull Xyz's own Tabs in later.

@@ -1021,7 +1021,7 @@ impl WinitWindowAdapter {
         if matches!(outcome?, DrawOutcome::Success) {
             self.has_presentable_frame.set(true);
         } else {
-            // Frame was skipped (e.g. surface occluded). pending_redraw was already
+            // Frame was skipped (for example surface occluded). pending_redraw was already
             // cleared above, so re-arm it so we try again.
             self.request_redraw();
         }
@@ -1521,7 +1521,7 @@ impl WinitWindowAdapter {
                 // See: https://github.com/rust-windowing/winit/issues/2334
                 self.window_state_event();
 
-                // Some platforms (e.g., Windows) may not emit an Occluded event when minimized,
+                // Some platforms (for example Windows) may not emit an Occluded event when minimized,
                 // so manually mark the window as occluded if its size is zero.
                 #[cfg(target_os = "windows")]
                 {
@@ -2622,7 +2622,7 @@ fn adjust_window_size_to_satisfy_constraints(
     }
 
     // After the max clamp, so that a minimum above a fractional maximum wins
-    // (staying below the minimum would cut off content, e.g. for a min == max
+    // (staying below the minimum would cut off content, for example for a min == max
     // window). Raise a dimension whenever the physical rounding would land
     // below the minimum, not only when its logical value is below it (see
     // `round_up_logical`).

@@ -600,7 +600,7 @@ impl JavaHelper {
             let cur_size = data.cursor_rect_size.to_physical(scale_factor);
 
             // A caret at the last column or on the last line sits exactly on the clip rect's max
-            // edge (e.g. every right-aligned field), where the exclusive `Rect::contains` reports
+            // edge (for example every right-aligned field), where the exclusive `Rect::contains` reports
             // it invisible and the handle gets sent off-screen. Inflate the rect by one pixel so
             // the max edge counts as visible.
             let clip_rect = data.clip_rect.map(|r| r.inflate(1., 1.));

@@ -545,7 +545,7 @@ impl Layout {
         let max_width = info.max_physical_width.get();
 
         // parley hangs the trailing whitespace past the line's end edge, which is the left one for
-        // right-to-left text. Trailing spaces (e.g. left at a word-wrap break) neither overflow
+        // right-to-left text. Trailing spaces (for example left at a word-wrap break) neither overflow
         // nor push the ellipsis away from the text.
         let metrics = line.metrics();
         let line_left = metrics.inline_min_coord + metrics.offset;

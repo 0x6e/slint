@@ -134,7 +134,7 @@ fn test_empty_window() {
 
 #[test]
 fn test_set_size_without_platform() {
-    // Regression test for #12179: driving a MinimalSoftwareWindow directly (e.g. on a
+    // Regression test for #12179: driving a MinimalSoftwareWindow directly (for example on a
     // microcontroller) by calling set_size before a platform is installed used to panic,
     // because dispatching the resulting Resized event tried to resolve the (absent) context
     // to look up the window event hook. set_size must not panic in this case.

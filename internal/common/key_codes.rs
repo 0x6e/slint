@@ -261,7 +261,7 @@ mod tests {
                 $({
                     let lowered: String = $char.to_lowercase().collect();
                     // A single code point is always in NFC form.
-                    // Multi-char lowercase expansions (e.g. 'ß' → "ss") could
+                    // Multi-char lowercase expansions (for example 'ß' → "ss") could
                     // in theory compose into something else, so flag those too.
                     assert_eq!(
                         lowered.chars().count(), 1,
