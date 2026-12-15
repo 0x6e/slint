@@ -658,7 +658,7 @@ fn lower_sub_component(
         Some(element.clone())
     });
 
-    // Collect after the walk above: resolving a property reference (e.g. an alias
+    // Collect after the walk above: resolving a property reference (for example an alias
     // target) can reach elements the walk has not mapped yet.
     if compiler_config.debug_info {
         let s: Option<ElementRc> = None;
@@ -678,7 +678,7 @@ fn lower_sub_component(
     let inner = ExpressionLoweringCtxInner { mapping: &mapping, parent: parent_context, component };
     let mut ctx = ExpressionLoweringCtx { inner, state };
 
-    // Lower repeated components first, so their sub-components (e.g. Row) are available
+    // Lower repeated components first, so their sub-components (for example Row) are available
     // when lowering layout expressions that need to read row_child_templates.
     sub_component.repeated = repeated
         .into_iter()

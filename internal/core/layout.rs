@@ -561,7 +561,7 @@ impl GridLayoutOrganizedData {
                 break;
             }
             // Each repeater occupies 1 jump cell in the static area but cells_in_repeater cells logically
-            // Note: -1 is correct for an empty repeater (e.g. if false), which occupies 1 jump cell, for 0 real cells
+            // Note: -1 is correct for an empty repeater (for example if false), which occupies 1 jump cell, for 0 real cells
             cell_nr_adj += cells_in_repeater - 1;
         }
         if final_idx == 0 {
@@ -1536,7 +1536,7 @@ mod flexbox_taffy {
 
             // Cross-axis upper bound: an item is never bigger than the
             // container's content box across the flex direction, so a
-            // height-for-width item (e.g. wrapped `Text`) measures against a real
+            // height-for-width item (for example wrapped `Text`) measures against a real
             // width, and the container can shrink to the size it reports as its
             // minimum.
             let (column_cross_cap, row_cross_cap) = match params.flex_direction {
@@ -1568,7 +1568,7 @@ mod flexbox_taffy {
 
             // Main-axis growth follows the box layouts: items grow only under
             // `alignment: stretch`, weighted by the main axis' `*-stretch`
-            // factor. When every factor is 0 (e.g. a row of Buttons, whose
+            // factor. When every factor is 0 (for example a row of Buttons, whose
             // styles set `horizontal-stretch: 0`), fall back to weight 1 so
             // the line still fills, as it would in a HorizontalLayout. The
             // all-zero test is container-wide since taffy decides the lines.
@@ -2219,7 +2219,7 @@ pub fn flexbox_layout_info_main_axis(
         // stays roughly square as spacing grows (otherwise a spacing-blind target
         // is reached with fewer items, skewing the grid taller). Snap that up to a
         // whole number of items, so a line holds a clean grid row instead of
-        // wrapping mid-item (which would over-count columns: e.g. 3 equal items
+        // wrapping mid-item (which would over-count columns: for example 3 equal items
         // want `A B / C`, not `A B C`).
         // Accumulate the area in f64: with the integer Coord build, Coord-typed
         // products (and their sum) would overflow for large items.
@@ -3675,7 +3675,7 @@ mod tests {
     fn test_grid_row_collapsed_cell_raises_max_and_pulls_pref_down_with_it() {
         // Row with a cell collapsed to a fixed zero size (the `height: cond ?
         // x : 0px` idiom, #9724) next to a cell with an explicit min/preferred
-        // and no max (e.g. `min-height: 5px; preferred-height: 50px;`).
+        // and no max (for example `min-height: 5px; preferred-height: 50px;`).
         let row = row_layout_data(&[
             LayoutInfo { min: 0 as _, max: 0 as _, preferred: 0 as _, ..Default::default() },
             LayoutInfo { min: 5 as _, preferred: 50 as _, ..Default::default() },

@@ -999,7 +999,7 @@ impl WindowInner {
         let item_tree = self.try_component()?;
         self.ensure_tree_instantiated();
 
-        // If the focused item became invisible (e.g. a TabWidget switched away from
+        // If the focused item became invisible (for example a TabWidget switched away from
         // the tab holding it), drop the focus so that input methods get torn down.
         // The key-event handler does the same, but a tab is switched with a pointer
         // tap, not a key press, so it must also happen here.
@@ -1077,7 +1077,7 @@ impl WindowInner {
                     );
                     // Mirror the position and proposed action into the persistent state so the
                     // renderer can place the drag-image overlay without re-deriving the cursor
-                    // location, and so a subsequent synthetic Moved (e.g. fired from a modifier
+                    // location, and so a subsequent synthetic Moved (for example fired from a modifier
                     // key press) starts from the right position.
                     if let Some(d) = mouse_input_state.drag_data.as_mut() {
                         d.event.position = drop_event.position;
@@ -1514,7 +1514,7 @@ impl WindowInner {
         self.ensure_tree_instantiated();
         // NFC-normalize the event text so that shortcut matching works consistently
         // regardless of the composed/decomposed form the backend provides
-        // (e.g. é as U+00E9 vs e + U+0301).
+        // (for example é as U+00E9 vs e + U+0301).
         // Note: icu_normalizer is currently only enabled if parley is enabled
         #[cfg(feature = "shared-parley")]
         {
@@ -1877,7 +1877,7 @@ impl WindowInner {
     ) -> Option<ItemRc> {
         let mut current_item = start_item.clone();
         // The walk normally comes back to `start_item`, but ends in a cycle that misses it
-        // when the tree changed under it, e.g. when the focus was on a removed item.
+        // when the tree changed under it, for example when the focus was on a removed item.
         // Comparing against a checkpoint (Brent's cycle detection) still terminates then.
         let mut checkpoint = start_item.clone();
         let mut steps = 0usize;
@@ -2511,7 +2511,7 @@ impl WindowInner {
         // because we weren't able to create a dedicated popup adapter (for example if the backend does not support it).
         let (location, properties_tracker) =
             if Rc::ptr_eq(&parent_window_adapter, &popup_window_adapter) {
-                // Tooltips may extend past the window (e.g. above/left of the anchor); do not clamp.
+                // Tooltips may extend past the window (for example above/left of the anchor); do not clamp.
                 let clip_region = Some(LogicalRect::new(
                     LogicalPoint::new(0.0 as crate::Coord, 0.0 as crate::Coord),
                     self.window_adapter().size().to_logical(self.scale_factor()).to_euclid(),

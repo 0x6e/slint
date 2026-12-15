@@ -941,7 +941,7 @@ mod tests {
         let folder_path = ctx.path("ui");
 
         ctx.settle();
-        // On some platforms, removing a file creates a file change event on the folder (e.g. on macOS)
+        // On some platforms, removing a file creates a file change event on the folder (for example on macOS)
         // Only allow this, but no other event to occur
         for event in ctx.drain_events() {
             assert_eq!(

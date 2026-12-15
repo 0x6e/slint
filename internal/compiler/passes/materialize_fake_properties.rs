@@ -59,7 +59,7 @@ pub fn materialize_fake_properties(component: &Rc<Component>) {
         // Note: a DebugHook binding must materialize like the binding it wraps would.
         // A referenced property whose binding is a *synthetic* hook counts as uninitialized
         // (see `must_initialize`), so `initialize` below upgrades the hook in place with the
-        // computed default — e.g. geometry_props references (geometry_props.x → img.x) reach
+        // computed default — for example geometry_props references (geometry_props.x → img.x) reach
         // this for unbound geometry, and the Transform element's two-way reference reaches it
         // for the injected `transform-rotation`. Skipping hooked properties here instead would
         // leave a binding on a property that never exists at runtime.

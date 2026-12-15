@@ -46,7 +46,7 @@ impl core::fmt::Display for FormattedNumber {
 
 #[cfg(feature = "locale-decimal-separator")]
 fn locale_from_string(locale: &str) -> Option<icu_locale_core::Locale> {
-    // sys_locale may return locales with '_' (e.g. "de_DE.UTF-8"), normalize to BCP47 '-'
+    // sys_locale may return locales with '_' (for example "de_DE.UTF-8"), normalize to BCP47 '-'
     let normalized = locale.replace('_', "-");
     // Strip encoding suffix like ".UTF-8"
     let bcp47 = normalized.split('.').next().unwrap_or(&normalized);

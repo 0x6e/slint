@@ -852,7 +852,7 @@ pub fn unit_product_length_conversion(
     a: &[(Unit, i8)],
     b: &[(Unit, i8)],
 ) -> Option<LengthConversionPowers> {
-    // e.g. float to int conversion, no units
+    // for example float to int conversion, no units
     if a.is_empty() && b.is_empty() {
         return Some(LengthConversionPowers { rem_to_px_power: 0, px_to_phx_power: 0 });
     }

@@ -145,7 +145,7 @@ fn embed_images_from_expression(
 ) {
     if let Expression::ImageReference { resource_ref, source_location, nine_slice: _ } = e {
         // Apply the resource mapper. A Source may be replaced with the mapped
-        // URL (e.g. a `data:` URL), so re-classify the reference.
+        // URL (for example a `data:` URL), so re-classify the reference.
         if !urls.is_empty()
             && let Some(url) = reference_mapper_url(resource_ref)
             && let Some(mapped) = urls.get(&url).cloned().flatten()

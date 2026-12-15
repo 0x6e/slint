@@ -1610,7 +1610,7 @@ impl Item for TextInput {
                 self.show_cursor(window_adapter);
                 let window_inner = WindowInner::from_pub(window_adapter.window());
                 window_inner.set_text_input_focused(true);
-                // Keep the IME cursor rectangle in sync when the TextInput moves, e.g. in a Flickable
+                // Keep the IME cursor rectangle in sync when the TextInput moves, for example in a Flickable
                 window_inner.track_focus_item_position(self_rc, |item, window_adapter| {
                     if let Some(text_input) = item.downcast::<TextInput>() {
                         text_input.as_pin_ref().update_ime(window_adapter, item);

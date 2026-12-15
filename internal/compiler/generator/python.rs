@@ -318,7 +318,7 @@ impl Default for PyModule {
     fn default() -> Self {
         Self {
             // Bump whenever the meaning of any annotation produced by
-            // `python_type_name` changes (e.g. Type::Int32 → "int" in 2.0).
+            // `python_type_name` changes (for example Type::Int32 → "int" in 2.0).
             // A previously-generated wrapper that carries an older version
             // is treated as incompatible by `changed_version`.
             version: SmolStr::new_static("2.1"),

@@ -820,7 +820,7 @@ impl<T: ItemRenderer + ItemRendererFeatures> ItemRenderer for PartialRenderer<'_
             })
         };
 
-        // Items that are not drawn only need their origin; this skips e.g. shaping off-screen text.
+        // Items that are not drawn only need their origin; this skips for example shaping off-screen text.
         if let Some((false, Some(offset))) = cached {
             return (false, offset.to_point(), None);
         }

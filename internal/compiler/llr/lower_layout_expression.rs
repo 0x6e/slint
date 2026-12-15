@@ -781,7 +781,7 @@ fn compute_flexbox_layout_info_for_direction(
 
         // Re-measure height-for-width cells at the main-axis size taffy
         // assigns them, not at the container size the cells in `arguments`
-        // were pre-measured at: e.g. a nested wrapping flexbox laid out at
+        // were pre-measured at: for example a nested wrapping flexbox laid out at
         // its preferred width can be taller than when given the full
         // container width.
         let sub_expression = if flexbox_needs_measure(layout) {
@@ -964,7 +964,7 @@ fn flexbox_layout_data(
     // body); otherwise fall back to the element's own preferred
     // horizontal size. Cells that are not height-for-width get `None`.
     let cell_v_constraint = |elem: &ElementRc| -> Option<crate::expression_tree::Expression> {
-        // A component that forwards a height-for-width layout (e.g. `min-height:
+        // A component that forwards a height-for-width layout (for example `min-height:
         // inner.min-height` over a wrapped Text) has a `layoutinfo-v-with-constraint`
         // but is not a builtin height-for-width cell. It must dispatch via that
         // function instead of reading its own width — which would cycle through the
@@ -2196,7 +2196,7 @@ pub fn get_grid_layout_input_for_repeated(
         // Single repeated item
         // grid_cell.new_row is the static information from the slint file.
         // In practice, for repeated items within a row, whether we should start a new row
-        // is more dynamic (e.g. if the previous item was in "if false"),
+        // is more dynamic (for example if the previous item was in "if false"),
         // and tracked by a local variable "new_row" in the generated code.
         let new_row_expr = llr_Expression::ReadLocalVariable {
             name: SmolStr::new_static("new_row"),

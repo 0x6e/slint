@@ -1272,7 +1272,7 @@ impl EditorSession {
         };
         // make sure to clear the diagnostics on this file.
         // This is especially important for deleted files, but also for renamed files to clear the diagnostics on the old file.
-        // Otherwise they will stick around forever (e.g. in VS Code).
+        // Otherwise they will stick around forever (for example in VS Code).
         diagnostics.push((url, version, vec![]));
         Ok(diagnostics)
     }

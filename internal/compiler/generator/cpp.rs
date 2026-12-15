@@ -983,7 +983,7 @@ pub fn generate(
     }
 
     // The globals are not initialized in the constructor: a global's init may evaluate a
-    // binding (e.g. `Palette.color-scheme`) that resolves the root through `root_weak` and the
+    // binding (for example `Palette.color-scheme`) that resolves the root through `root_weak` and the
     // root component's `globals` pointer. The root component's `create()` only sets those after
     // constructing the SharedGlobals, so it calls `init_globals()` once they are in place.
     globals_struct.members.push((
@@ -1940,7 +1940,7 @@ fn generate_item_tree_body(
         .map(|parent| {
             parent.repeater_index.map_or_else(|| {
                 // No repeater index, this could be a PopupWindow. The parent may
-                // already be gone (e.g. walked while a subtree is being torn
+                // already be gone (for example walked while a subtree is being torn
                 // down), so leave `*result` empty rather than unwrapping a dead
                 // weak (matches the Rust backend).
                 vec![

@@ -313,7 +313,7 @@ export component Win inherits Window {
     // Enabling debug_hooks now also materializes hooked default bindings for unbound properties.
     // This must NOT change the rendered result when no override is set: wrapping default-geometry
     // bindings must preserve fill/implicit sizing, and injecting the type-default for unbound props
-    // must equal their unbound value (e.g. the font sentinel that drives Window inheritance).
+    // must equal their unbound value (for example the font sentinel that drives Window inheritance).
     #[test]
     fn debug_hooks_preserve_geometry() {
         i_slint_backend_testing::init_no_event_loop();

@@ -924,7 +924,7 @@ impl AndroidWindowAdapter {
                     c
                 };
                 // Non-printable control chars (aside from Tab/CR/LF) are better
-                // handled through `map_key_code`, which turns e.g. Backspace into
+                // handled through `map_key_code`, which turns for example Backspace into
                 // Key::Backspace rather than U+0008.
                 if composed.is_control() && !matches!(composed, '\t' | '\n' | '\r') {
                     LayoutKey::Fallback

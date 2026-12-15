@@ -768,7 +768,7 @@ fn generate_shared_globals(
 
             // Run the eager initialization of the globals. This must be called only *after* the
             // root component's `globals` field has been set (see the root component's `new`),
-            // because a global's init may evaluate a binding (e.g. `Palette.color-scheme`) that
+            // because a global's init may evaluate a binding (for example `Palette.color-scheme`) that
             // resolves the root's window adapter through `globals`, which would otherwise panic.
             #pub_token fn init_globals(self: &sp::Rc<Self>) {
                 #(self.#library_shared_globals_names.init_globals();)*
@@ -957,7 +957,7 @@ fn generate_model_two_way_binding(
         e
     };
 
-    // The leaf field type may differ from the property type (e.g. struct
+    // The leaf field type may differ from the property type (for example struct
     // field `f32` vs property `LogicalLength`); apply the usual conversions.
     let (access_model, getter_value) = if field_access.is_empty() {
         (quote!(let data = value.clone();), quote!(#data_f.apply_pin(x.as_pin_ref()).get()))
@@ -5563,7 +5563,7 @@ fn generate_common_repeater_code(
     // ... and this "repeater steps" array (number of items in repeated rows)
     repeater_steps_var_name: &Option<Ident>,
     repeater_count_code: &mut TokenStream,
-    // The name of the items vector to use for measuring length (e.g., "items_vec" or "items_vec_h")
+    // The name of the items vector to use for measuring length (for example "items_vec" or "items_vec_h")
     items_vec_name: &str,
     ctx: &EvaluationContext,
 ) -> (TokenStream, Option<usize>) {

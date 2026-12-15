@@ -151,7 +151,7 @@ fn test_crlf_line_count() {
 
 #[test]
 fn test_cursor_between_cr_and_lf() {
-    // The cursor can land between the '\r' and the '\n' (e.g. moving left from the start of
+    // The cursor can land between the '\r' and the '\n' (for example moving left from the start of
     // the next line); it draws at the end of the preceding paragraph, like on the '\r'.
     let layout = layout_text("hello\r\nworld");
     let cursor_width = PhysicalLength::new(1.0);

@@ -546,7 +546,7 @@ impl InternalKeyboardModifierState {
         }
         #[cfg(target_family = "wasm")]
         if crate::detect_operating_system() == OperatingSystemType::Windows {
-            // Non-native windows (e.g. Winit on the web)
+            // Non-native windows (for example Winit on the web)
             // This currently injects additional Ctrl events, so remove those if AltGr is
             // pressed.
             let is_altgr = self.altgr

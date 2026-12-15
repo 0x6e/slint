@@ -669,7 +669,7 @@ impl FlickableDataInner {
 
         // We calculate the new content position by adding the mouse delta in the flickable
         // coordinate system to the current content position.
-        // Do not rely on the existing content position to be stable, as e.g. the
+        // Do not rely on the existing content position to be stable, as for example the
         // ListView will continuously update it.
         // So we cannot calculate the delta in content coordinates.
         let new_pos = current_pos + self.calculate_move_offset(current_pos, delta, flick, flick_rc);
@@ -779,7 +779,7 @@ impl FlickableDataInner {
                     // Add a short animation that covers the delta for smooth scrolling
                     //
                     // Note that this animation must support the content_x/_y and width/height
-                    // changing, as e.g. the ListView might resize the content if it gets a new size
+                    // changing, as for example the ListView might resize the content if it gets a new size
                     // estimate.
                     //
                     // At the time of writing, in practice this means we must use a physics animation.

@@ -262,7 +262,7 @@ impl i_slint_core::item_tree::ItemTree for Instance {
         // sub-component at the placement slot and never query the inner
         // root. Fall through when the parent
         // has no entry (the sub-component was placed directly with no
-        // wrapper, e.g. `box := SpinBox {}` inside a Window — then the
+        // wrapper, for example `box := SpinBox {}` inside a Window — then the
         // inner root's own geometry is the correct placement).
         let parent_placement = if !entry.0.is_empty() && item.index_in_tree == 0 {
             let mut parent_rc = this.root_sub_component.clone();

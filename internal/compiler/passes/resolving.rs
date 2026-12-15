@@ -2817,7 +2817,7 @@ fn lookup_qualified_name_node(
             ..
         } if matches!(phase, LookupPhase::ResolvingTwoWayBindings) => {
             // The enclosing model expression may not be resolved yet
-            // (e.g. when called from `infer_aliases_types`). Skip type
+            // (for example when called from `infer_aliases_types`). Skip type
             // checking here; `resolve_two_way_binding` does it later.
             for n in it {
                 e = Expression::StructFieldAccess {

@@ -275,7 +275,7 @@ fn add_hooks_for_non_existent_bindings(
     let unbound_properties = properties.into_iter().filter(|(name, _default, _synthetic)| {
         let elem = element.borrow();
         elem.binding_cell_including_synthetic(name).is_none()
-            // Filter invalid reserved properties (e.g. x/y on a Timer, etc.)
+            // Filter invalid reserved properties (for example x/y on a Timer, etc.)
             && elem.lookup_property(name, PropertyLookupMode::InternalName).property_type != crate::langtype::Type::Invalid
             && !elem.is_property_target_of_two_way_binding(name)
             && !base_state_binds(element, name)

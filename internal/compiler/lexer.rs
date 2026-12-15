@@ -182,7 +182,7 @@ pub fn lex_identifier(text: &str, _: &mut LexState) -> usize {
     // character has XID_Start (or is `_`), each following one has XID_Continue
     // (or is the Slint-specific kebab-case `-`). That is the character set the
     // generated Rust and C++ can represent, so any character accepted here is a
-    // valid identifier there; a character outside it (e.g. `½`) is not consumed
+    // valid identifier there; a character outside it (for example `½`) is not consumed
     // and surfaces as an error token.
     let xid_start = icu_properties::CodePointSetData::new::<icu_properties::props::XidStart>();
     let xid_continue =

@@ -776,7 +776,7 @@ fn update_visible_instances(
     // content_width and content_height, but the content_y is not yet consistent.
     // So the physics animations limit value may be inconsistent.
     if new_content_y != props.content_y_get_internal().get() {
-        // If a physics animation is ongoing (e.g. due to a flick), we should not interrupt it.
+        // If a physics animation is ongoing (for example due to a flick), we should not interrupt it.
         // The physics animation implements intercept_set, and is therefore not interrupted by
         // a call to set() - so it's okay to just use a normal set here.
         props.content_y_set(LogicalLength::new(new_content_y));

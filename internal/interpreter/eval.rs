@@ -680,7 +680,7 @@ pub fn default_value_for_type(ty: &Type) -> Value {
         Type::ComponentFactory => Value::ComponentFactory(Default::default()),
         Type::MouseCursor => Value::MouseCursorInner(Default::default()),
         Type::Void => Value::Void,
-        // Types that should never appear in this situation (e.g. are not expressible
+        // Types that should never appear in this situation (for example are not expressible
         // by users, so cannot be returned from an unset callback or model property)
         Type::Invalid
         | Type::InferredProperty
@@ -1883,7 +1883,7 @@ fn load_image_reference(
             .ok_or_else(Default::default),
         #[cfg(feature = "std")]
         Ref::Source(path @ SourcePath::Builtin(builtin_path)) => {
-            // Style-bundled resources (e.g. cosmic/material widget icons) are
+            // Style-bundled resources (for example cosmic/material widget icons) are
             // baked into the compiler's builtin library.
             i_slint_compiler::fileaccess::builtin_contents(builtin_path)
                 .map(|contents| {

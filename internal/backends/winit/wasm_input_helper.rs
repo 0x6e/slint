@@ -312,7 +312,7 @@ fn event_text(e: &web_sys::KeyboardEvent, is_apple: bool) -> Option<SharedString
                 "Tab" if e.shift_key() => return Some(Key::Backtab.into()),
                 "Meta" if is_apple => return Some(Key::Control.into()),
                 "Control" if is_apple => return Some(Key::Meta.into()),
-                // Only emit a case for each special key (e.g. the ones that have any of the
+                // Only emit a case for each special key (for example the ones that have any of the
                 // qt/winit/xkb variants) to avoid emitting a lot of non-special keys.
                 $($(stringify!($name) => {
                     // phony let to make sure this only emits a match arm on special keys
